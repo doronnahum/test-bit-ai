@@ -1,0 +1,84 @@
+---
+description: A data entity for a specification which is a collection of specification items.
+labels: ['specification', 'entity']
+---
+
+A component for a Specification entity, supports serialization and de-serialization of Specification objects and can be used from
+both backend and frontend.
+
+## Get started
+
+Install and use the component in your code:
+
+```ts
+import { Specification } from './specification.js';
+import { v4 as uuidv4 } from 'uuid';
+const now = new Date();
+const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+const specification = Specification.from({
+  id: uuidv4(),
+  name: 'My First Home Specification',
+  description: 'A standard specification for a 120sqm single-family home.',
+  items: [],
+  createdAt: yesterday.toISOString(),
+  updatedAt: now.toISOString(),
+});
+console.log(specification.toObject());
+```
+
+## Mock data
+You can use specification mock data for development and testing purposes using the `mockSpecifications` API.
+```ts
+import { mockSpecifications } from './specification.mock.js';
+const specifications = mockSpecifications();
+console.log(specifications);
+```
+
+## Usage example with Specification Items
+This example demonstrates how to create a `Specification` with associated `SpecificationItem` instances.
+```ts
+import { Specification } from './specification.js';
+import { SpecificationItem } from "@doronnahum/specifications.entities.specification-item";
+import { v4 as uuidv4 } from 'uuid';
+const now = new Date();
+const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+const specification = Specification.from({
+    id: uuidv4(),
+    name: 'Luxury Villa Plan',
+    description: 'High-end specification for a luxury villa with premium finishes.',
+    items: [
+      {
+        id: uuidv4(),
+        name: 'Smart Home System',
+        description: 'Fully integrated smart home automation.',
+        quantity: 1,
+        costRanges: [
+          { finishLevel: 'premium', minCost: 20000, maxCost: 50000 },
+        ],
+        createdAt: yesterday.toISOString(),
+        updatedAt: now.toISOString(),
+      }
+    ],
+    createdAt: yesterday.toISOString(),
+    updatedAt: now.toISOString(),
+  });
+console.log(specification.toObject());
+```
+
+## Creating a Specification from a plain object
+This example shows how to create a `Specification` instance from a plain JavaScript object. This is useful when deserializing data from a server or local storage.
+```ts
+import { Specification } from './specification.js';
+import { v4 as uuidv4 } from 'uuid';
+const now = new Date();
+const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+const plainSpecification = {
+  id: uuidv4(),
+  name: 'Sample Specification',
+  description: 'A basic specification example.',
+  items: [],
+  createdAt: yesterday.toISOString(),
+  updatedAt: now.toISOString(),
+};
+const specification = Specification.from(plainSpecification);
+console.log(specification.toObject());

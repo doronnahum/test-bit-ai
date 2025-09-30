@@ -1,0 +1,36 @@
+---
+description: A page component that displays a list of estimates.
+labels: ['estimates', 'page', 'ui']
+---
+
+The EstimatesPage component displays a list of estimates, allows users to view existing estimates, and provides a way to create new ones.
+
+## Usage
+
+### Estimates Page with Data
+
+This example demonstrates the EstimatesPage component populated with a list of estimates. It showcases how the list is rendered when data is available.
+
+```jsx
+<EstimatesPage mockEstimates={[
+  { id: '1', name: 'Kitchen Renovation', createdAt: '2024-01-20', updatedAt: '2024-01-20' },
+  { id: '2', name: 'Bathroom Remodel', createdAt: '2024-02-15', updatedAt: '2024-02-15' },
+]} />
+```
+
+### Estimates Page Empty State
+
+This example demonstrates the empty state of the EstimatesPage component. This is shown when the user has not created any estimates yet and provides a call-to-action to create the first one.
+
+```jsx
+<EstimatesPage mockEstimates={[]} />
+```
+
+### Estimates Page with Limited Items
+
+This example shows the layout of the EstimatesPage component with a smaller number of estimates, ensuring the layout is flexible and looks good even with fewer items.
+
+```jsx
+<EstimatesPage mockEstimates={[
+  { id: '1', name: 'Kitchen Renovation', createdAt: '2024-01-20', updatedAt: '2024-01-20' },
+]} />

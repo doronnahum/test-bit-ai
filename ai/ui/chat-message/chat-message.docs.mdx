@@ -1,0 +1,74 @@
+---
+description: A component that renders a single chat message, displaying an avatar and message bubble styled according to the message role.
+labels: ['chat', 'message', 'ui']
+---
+
+## Component Usage
+
+The `ChatMessage` component is used to display individual messages within a chat interface. It automatically adjusts its styling based on the `role` property of the message, differentiating between user and assistant messages.
+
+## Examples
+
+### User Message
+
+This example showcases a message sent by the user. The message bubble is typically displayed on the right side of the chat interface with a distinct background color.
+
+```jsx
+<ChatMessage
+  message={{
+    role: 'user',
+    text: 'כמה אמור לעלות בית של 150 מ"ר ברמת גימור סטנדרטית?',
+  }}
+/>
+```
+### Assistant Message
+This example demonstrates a message from the assistant. Assistant messages are usually aligned to the left and have a different background color to distinguish them from user messages.
+```jsx
+<ChatMessage
+  message={{
+    role: 'assistant',
+    text: 'על פי הנתונים שלנו, בניית בית בגודל 150 מ"ר ברמת גימור "תמורה גבוהה לכסף" (סטנדרט) תעלה בין 1,200,000 ל-1,650,000 ש"ח. האם תרצה שאפרט את חלוקת התקציב המשוערת?',
+  }}
+/>
+```
+### Full Conversation
+This example displays a series of messages between a user and an assistant, creating a more realistic chat scenario.
+```jsx
+<React.Fragment>
+  <ChatMessage
+    message={{
+      role: 'user',
+      text: 'אני רוצה להתחיל לתכנן את בית החלומות שלי, אבל אין לי מושג מאיפה להתחיל עם התקציב.',
+    }}
+  />
+  <ChatMessage
+    message={{
+      role: 'assistant',
+      text: 'בשביל זה אני כאן! בוא נתחיל עם כמה שאלות בסיסיות. מה השטח הבנוי הרצוי במ"ר?',
+    }}
+  />
+  <ChatMessage
+    message={{
+      role: 'user',
+      text: 'אני חושב על בערך 200 מ"ר.',
+    }}
+  />
+  <ChatMessage
+    message={{
+      role: 'assistant',
+      text: 'מצוין. ואיזו רמת גימור מעניינת אותך? חסכוני, סטנדרט, איכותי או יוקרתי?',
+    }}
+  />
+  <ChatMessage
+    message={{
+      role: 'user',
+      text: 'אני רוצה משהו איכותי, אבל לא יקר מדי. אולי בין סטנדרט לאיכותי.',
+    }}
+  />
+  <ChatMessage
+    message={{
+      role: 'assistant',
+      text: 'הבנתי. בהתבסס על 200 מ"ר ורמת גימור איכותית, האומדן הראשוני נע בין 2,200,000 ל-3,000,000 ש"ח. ככל שנתקדם בשיחה ונדייק את הפרטים, האומדן יהפוך למדויק יותר.',
+    }}
+  />
+</React.Fragment>

@@ -1,0 +1,159 @@
+.estimateFormPage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-large);
+  box-sizing: border-box; /* Added for layout consistency */
+}
+
+.formWrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-x4);
+  align-items: start;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.chatScrollArea {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-x4);
+  background-color: var(--colors-surface-primary);
+  padding: var(--spacing-large);
+  border-radius: var(--borders-radius-large);
+  box-shadow: var(--effects-shadows-medium);
+  width: 100%;
+}
+
+.chatBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-default);
+}
+
+.botBubble {
+  align-self: flex-start;
+  padding: var(--spacing-default) var(--spacing-large);
+  background-color: var(--colors-surface-secondary);
+  border-radius: var(--borders-radius-large) var(--borders-radius-large) var(--borders-radius-large) var(--borders-radius-small);
+  color: var(--colors-text-default);
+  max-width: 85%;
+  font-size: var(--typography-sizes-body-default);
+  line-height: var(--typography-line-height-base);
+  box-shadow: var(--effects-shadows-xs);
+}
+
+.userBubble {
+  align-self: flex-end;
+  width: 100%;
+  max-width: 95%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-small);
+}
+
+.itemsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-large);
+  width: 100%;
+}
+
+.itemForm {
+  background-color: var(--colors-surface-secondary);
+  border-radius: var(--borders-radius-medium);
+  border: 1px solid var(--borders-default-color);
+  padding: var(--spacing-large);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-default);
+  position: relative;
+  transition: box-shadow var(--interactions-transitions-duration-fast);
+
+  &:focus-within {
+    box-shadow: var(--effects-shadows-small);
+    border-color: var(--colors-primary-hover);
+  }
+
+  @media (min-width: 768px) {
+    grid-template-columns: 2fr 1fr 1fr;
+    align-items: flex-end;
+    gap: var(--spacing-large);
+  }
+}
+
+.itemFieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-small);
+
+  label {
+    font-size: var(--typography-sizes-body-small);
+    color: var(--colors-text-secondary);
+    font-weight: var(--typography-font-weight-medium);
+    padding-inline-start: var(--spacing-small);
+  }
+}
+
+.removeItemButton {
+  position: absolute;
+  top: var(--spacing-small);
+  inset-inline-end: var(--spacing-small);
+  appearance: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--colors-text-secondary);
+  padding: var(--spacing-small);
+  border-radius: var(--borders-radius-circle);
+  line-height: 0;
+  transition: all var(--interactions-transitions-duration-fast);
+
+  &:hover {
+    background-color: var(--colors-status-negative-subtle);
+    color: var(--colors-status-negative);
+    transform: scale(1.1);
+  }
+}
+
+.summaryPanel {
+  position: sticky;
+  top: var(--spacing-x4);
+  background: var(--effects-gradients-primary);
+  color: var(--colors-text-inverse);
+  padding: var(--spacing-large) var(--spacing-x4);
+  border-radius: var(--borders-radius-large);
+  box-shadow: var(--effects-shadows-raised);
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-large);
+  text-align: center;
+}
+
+.totalCost {
+  h3 {
+    font-size: var(--typography-sizes-body-default);
+    font-weight: var(--typography-font-weight-regular);
+    opacity: 0.8;
+    margin: 0 0 var(--spacing-small) 0;
+    color: var(--colors-text-inverse);
+  }
+  p {
+    font-size: var(--typography-sizes-display-small);
+    font-weight: var(--typography-font-weight-bold);
+    margin: 0;
+    color: var(--colors-text-inverse);
+    letter-spacing: var(--typography-letter-spacing-tight);
+  }
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--spacing-large);
+  border-top: 1px solid var(--borders-default-color);
+  margin-top: var(--spacing-x4);
+}

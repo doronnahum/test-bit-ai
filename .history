@@ -1,0 +1,11 @@
+git remote -v
+git init
+git add .
+git commit -m "first-commit"
+rm -rm .git
+rm .git
+rm -rf .git
+git remote -v
+ls
+rm -rf node_modules/
+git init

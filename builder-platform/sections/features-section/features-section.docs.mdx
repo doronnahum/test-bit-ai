@@ -1,0 +1,44 @@
+---
+description: A section for showcasing the key features of the builder platform.
+labels: ['features', 'section', 'platform']
+---
+
+## Component Usage
+
+The `FeaturesSection` component is designed to highlight the key functionalities of the builder platform. It displays a list of features, each with an image and a description.
+
+## Basic Example
+
+This example shows the default features section with a title and subtitle.
+
+```jsx
+<FeaturesSection />
+```
+## Customized Features
+You can customize the features displayed by passing an array of `FeatureItem` objects to the `features` prop.
+This example shows how to customize the title, subtitle, and features.
+```jsx
+const customFeatures = [
+    {
+      title: 'Choose Your Path: Quick or Detailed',
+      description:
+        'Whether you need a rapid initial estimate from a few basic questions or prefer a deep dive for a comprehensive plan, our platform adapts. Both paths converge to deliver a complete, dynamic, and editable project specification.',
+      imageUrl: 'https://images.unsplash.com/photo-1584533776759-8100f5f21be9?ixid=M3w3MDc2NDF8MHwxfHNlYXJjaHwxfHxzbWFydCUyMGNvbnN0cnVjdGlvbiUyMHBsYW5uaW5nfGVufDF8MHx8Ymx1ZXwxNzU5MTY2NzU0fDA&ixlib=rb-4.1.0',
+      imageAlt: 'A lone construction crane against a dramatic pink and blue sky, symbolizing a choice of direction.',
+    },
+    {
+      title: 'Your Complete Project Blueprint',
+      description:
+        'Upon completion, you receive a full suite of documents: a detailed work specification, a transparent cost breakdown, and a comprehensive report explaining all underlying assumptions. Your plan is ready to be shared, printed, and put into action.',
+      imageUrl: 'https://images.unsplash.com/photo-1571658609626-85b2c0202954?ixid=M3w3MDc2NDF8MHwxfHNlYXJjaHwyfHxzbWFydCUyMGNvbnN0cnVjdGlvbiUyMHBsYW5uaW5nfGVufDF8MHx8Ymx1ZXwxNzU5MTY2NzU0fDA&ixlib=rb-4.1.0',
+      imageAlt: 'An active construction site with multiple cranes and vehicles, representing a comprehensive and actionable plan.',
+    },
+];
+<FeaturesSection
+    title="Powerful Tools, Simplified"
+    subtitle="Explore the core functionalities that make our platform the ultimate co-pilot for your construction journey."
+    features={customFeatures}
+/>
+```
+## Styling
+The component uses a grid layout that adapts to different screen sizes. You can further customize the styling using the `className` and `style` props.

@@ -1,0 +1,64 @@
+---
+description: A collection of React hooks for fetching, listing, creating, updating, generating, and deleting reports using the Aspect GraphQL API.
+labels: ['hook', 'report', 'graphql', 'data fetching']
+---
+
+These hooks provide a convenient way to interact with report data, leveraging the `report` data entity for serialization and deserialization.
+
+## Usage
+
+### Listing Reports
+The `useReports` hook fetches a list of reports, allowing for filtering and pagination.
+
+```tsx
+const ReportList = () => {
+  const { reports, loading, error } = useReports();
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error.message}</p>;
+  return (
+    <ul>
+      {reports?.map((report) => (
+        <li key={report.id}>{report.name}</li>
+      ))}
+    </ul>
+  );
+};
+```
+This example demonstrates how to fetch and display a list of reports. The `useReports` hook returns a `reports` array, a `loading` flag, and an `error` object.
+### Generating a Cost Estimate Report
+The `useGenerateCostEstimateReport` hook generates a cost estimate report based on a given estimate ID.
+```tsx
+const GenerateCostEstimate = () => {
+  const [generateCostEstimateReport, { loading, error, data }] = useGenerateCostEstimateReport();
+  const handleGenerate = async () => {
+    await generateCostEstimateReport({ estimateId: 'some-estimate-id' });
+  };
+  if (loading) return <p>Generating...</p>;
+  if (error) return <p>Error: {error.message}</p>;
+  return (
+    <div>
+      <button onClick={handleGenerate}>Generate Cost Estimate Report</button>
+      {data && <p>Report Generated: {data.id}</p>}
+    </div>
+  );
+};
+```
+This example showcases how to use the `useGenerateCostEstimateReport` hook to generate a cost estimate report. The hook provides a function to trigger the report generation and returns the loading state, any errors, and the generated report data.
+### Deleting a Report
+The `useDeleteReport` hook allows you to delete a report by its ID.
+```tsx
+const DeleteReportComponent = () => {
+  const [deleteReport, { loading, error }] = useDeleteReport();
+  const handleDelete = async (id: string) => {
+    await deleteReport({ id });
+  };
+  if (loading) return <p>Deleting...</p>;
+  if (error) return <p>Error: {error.message}</p>;
+  return (
+    <div>
+      <button onClick={() => handleDelete('report-id-to-delete')}>Delete Report</button>
+    </div>
+  );
+};
+```
+This example illustrates how to implement report deletion using the `useDeleteReport` hook. It includes a button that, when clicked, calls the `deleteReport` function with the ID of the report to be deleted. The hook also provides the current loading state and any potential errors.

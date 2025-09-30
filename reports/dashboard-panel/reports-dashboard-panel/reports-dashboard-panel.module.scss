@@ -1,0 +1,26 @@
+.contentWrapper {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  color: initial;
+  font-size: initial;
+  line-height: initial;
+  box-sizing: border-box; /* Added for proper layout calculation */
+}
+
+.reportList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-default);
+  width: 100%;
+}
+
+.stateMessage {
+  margin: auto;
+  color: var(--colors-text-secondary);
+  font-size: var(--typography-sizes-body-default);
+  text-align: center;
+}

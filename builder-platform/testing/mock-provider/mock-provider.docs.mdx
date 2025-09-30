@@ -1,0 +1,64 @@
+---
+description: A mock provider for testing and developing components in isolation with routing and Apollo Client support.
+labels: ['mock-provider', 'testing', 'development']
+---
+
+The `MockProvider` component is designed to facilitate testing and development of React components in an isolated environment. It provides mock routing and Apollo Client support.
+It allows components to adapt their behavior for testing purposes.
+`MockProvider` uses `MemoryRouter` for routing and `MockedProvider` for Apollo Client.
+`useIsMock()` hook returns `true` when the component is inside a `MockProvider`.
+
+## Basic Usage
+
+This example demonstrates how to wrap a component with `MockProvider` and check if the component is running in a mock environment.
+
+```jsx
+import { useIsMock } from './use-is-mock.js';
+const MyComponent = () => {
+  const isMocked = useIsMock();
+  return (
+    <div>
+      Running in Mock Environment: {isMocked ? 'Yes' : 'No'}
+    </div>
+  );
+};
+const Usage = () => (
+  <MockProvider>
+    <MyComponent />
+  </MockProvider>
+);
+export default Usage;
+```
+## Disabling Routing
+This example demonstrates how to disable routing using the `noRouter` prop.
+```jsx
+const MyComponent = () => (
+  <div>
+    Routing is disabled.
+  </div>
+);
+const Usage = () => (
+  <MockProvider noRouter>
+    <MyComponent />
+  </MockProvider>
+);
+export default Usage;
+```
+## useIsMock Hook Example
+This example demonstrates how to use the `useIsMock` hook to conditionally render content based on whether the component is running in a mock environment.
+```jsx
+import { useIsMock } from './use-is-mock.js';
+const MyComponent = () => {
+  const isMocked = useIsMock();
+  return (
+    <div>
+      {isMocked ? 'Running in Mock Environment' : 'Not in Mock Environment'}
+    </div>
+  );
+};
+const Usage = () => (
+  <MockProvider>
+    <MyComponent />
+  </MockProvider>
+);
+export default Usage;

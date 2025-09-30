@@ -1,0 +1,44 @@
+---
+description: A button component that integrates with an AI consultant to provide advice on a specific topic.
+labels: ['button', 'ai', 'advice']
+---
+
+## Usage
+
+The `AiAdviceButton` component allows users to request advice from an AI consultant on a specific topic. It displays an animated icon and a helpful tooltip to enhance user experience.
+
+## Examples
+
+### Default Button
+
+This example demonstrates the default appearance of the `AiAdviceButton` with the default label and tooltip.
+
+```jsx
+<AiAdviceButton
+  topic="Finishing Materials"
+  onClick={(topic) => alert(`AI advice requested for: ${topic}`)}
+/>
+```
+
+### Localized Button
+This example showcases a localized version of the `AiAdviceButton` with custom text and right-to-left layout.
+
+```jsx
+<AiAdviceButton
+  topic="ריצוף וחיפוי"
+  label="שאל את יועץ ה-AI"
+  tooltipContent="קבל מידע נוסף, יתרונות, חסרונות ומשמעויות של בחירה זו מיועץ הבינה המלאכותית."
+  onClick={(topic) => alert(`ייעוץ AI נדרש עבור: ${topic}`)}
+/>
+```
+
+### Loading State
+This example shows the `AiAdviceButton` in a loading state, indicating that the AI consultant is processing the request.
+
+```jsx
+<AiAdviceButton
+  topic="מערכות מיזוג אוויר"
+  label="שאל את יועץ ה-AI"
+  tooltipContent="היועץ חושב... בקרוב תקבל תשובה."
+  loading={true}
+/>

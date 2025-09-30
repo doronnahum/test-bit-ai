@@ -1,0 +1,68 @@
+---
+description: A set of React Hooks for fetching and updating AI settings.
+labels: ['hook', 'ai', 'settings']
+---
+
+The `use-ai-settings` provides React Hooks for managing AI settings. It includes hooks for fetching, listing, and updating AI settings.
+
+## Usage
+
+### Fetching AI Settings
+
+The `useGetAiSettings` hook fetches AI settings from the server.
+
+```tsx
+import { useGetAiSettings } from './use-get-ai-settings.js';
+const AISettingsComponent = () => {
+  const { settings, loading, error } = useGetAiSettings();
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error.message}</p>;
+  return (
+    <div>
+      <p>API Key: {settings?.apiKey}</p>
+      <p>Model: {settings?.model}</p>
+      <p>Temperature: {settings?.temperature}</p>
+    </div>
+  );
+};
+```
+
+This example demonstrates how to use the `useGetAiSettings` hook to fetch and display AI settings. The hook returns the settings, a loading state, and any errors that occur.
+
+### Updating AI Settings
+
+The `useUpdateAiSettings` hook updates AI settings on the server.
+
+```tsx
+import { useUpdateAiSettings } from './use-update-ai-settings.js';
+import { useState } from 'react';
+const UpdateAISettingsComponent = () => {
+  const [updateAiSettings, { loading, error }] = useUpdateAiSettings();
+  const [apiKey, setApiKey] = useState('');
+  const handleUpdate = async () => {
+    try {
+      await updateAiSettings({ apiKey: apiKey });
+      alert('AI settings updated successfully!');
+    } catch (err: any) {
+      console.error('Failed to update AI settings', err);
+      alert(`Failed to update AI settings: ${err.message}`);
+    }
+  };
+  return (
+    <div>
+      <input
+        type="text"
+        value={apiKey}
+        onChange={(e) => setApiKey(e.target.value)}
+        placeholder="Enter new API Key"
+      />
+      <button onClick={handleUpdate} disabled={loading}>
+        {loading ? 'Updating...' : 'Update API Key'}
+      </button>
+      {error && <p>Error: {error.message}</p>}
+    </div>
+  );
+};
+```
+
+This example shows how to use the `useUpdateAiSettings` hook to update the AI settings. The hook returns an update function, a loading state, and any errors that occur. The `refetchQueries` property in the mutation options ensures that the AI settings are refetched after the update.

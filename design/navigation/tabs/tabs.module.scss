@@ -1,0 +1,65 @@
+.tabs {
+  font-family: var(--typography-font-family);
+  width: 100%;
+  box-sizing: border-box; // Ensures padding and border are included in the element's total width and height
+}
+
+.tabList {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-bottom: var(--borders-default-width) solid var(--borders-default-color);
+  gap: var(--spacing-large);
+}
+
+.tabButton {
+  padding: var(--spacing-default) var(--spacing-small);
+  font-size: var(--typography-sizes-body-default);
+  font-family: inherit;
+  color: var(--colors-text-secondary);
+  background-color: transparent;
+  border: none;
+  /* Using a 2px border for a more prominent active indicator */
+  border-bottom: 2px solid transparent;
+  cursor: var(--interactions-cursor-pointer);
+  /* Ensures the active border visually replaces the list's bottom border */
+  margin-bottom: calc(-1 * var(--borders-default-width));
+  transition: color var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-in-out),
+              border-color var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-in-out);
+
+  &:hover {
+    color: var(--colors-primary-hover);
+  }
+
+  &:focus-visible {
+    outline: var(--borders-focus-width) var(--borders-focus-style) var(--borders-focus-color);
+    outline-offset: var(--borders-focus-offset);
+    border-radius: var(--borders-radius-small);
+  }
+}
+
+.activeTab {
+  color: var(--colors-primary);
+  border-bottom-color: var(--colors-primary);
+  font-weight: var(--typography-font-weight-medium);
+}
+
+.tabPanel {
+  padding: var(--spacing-large) 0;
+  color: var(--colors-text-default);
+  /* Adds a subtle fade-in effect when content changes */
+  animation: content-fade-in var(--interactions-transitions-duration-medium) var(--interactions-transitions-easing-ease-in-out);
+}
+
+@keyframes content-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--spacing-small));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

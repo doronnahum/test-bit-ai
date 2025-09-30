@@ -1,0 +1,37 @@
+---
+description: A component that renders a calculator icon, a visual representation of calculation or estimation.
+labels: ['icon', 'calculator', 'ui']
+---
+
+## Basic Calculator Icon
+
+Renders a default calculator icon with a size of 24px.
+
+```jsx
+<CalculatorIcon />
+```
+
+## Sized Calculator Icons
+
+Demonstrates the icon with different sizes. The size can be a number (pixels) or a string (e.g., "4rem").
+
+```jsx
+<div>
+  <CalculatorIcon size={16} />
+  <CalculatorIcon size={32} />
+  <CalculatorIcon size={48} />
+  <CalculatorIcon size="4rem" />
+</div>
+```
+
+## Colored Calculator Icons
+
+Demonstrates the icon with different fill colors using CSS variables.
+
+```jsx
+<div>
+  <CalculatorIcon fill="var(--colors-primary)" />
+  <CalculatorIcon fill="var(--colors-status-positive)" />
+  <CalculatorIcon fill="var(--colors-status-negative)" />
+  <CalculatorIcon fill="var(--colors-status-info)" />
+</div>

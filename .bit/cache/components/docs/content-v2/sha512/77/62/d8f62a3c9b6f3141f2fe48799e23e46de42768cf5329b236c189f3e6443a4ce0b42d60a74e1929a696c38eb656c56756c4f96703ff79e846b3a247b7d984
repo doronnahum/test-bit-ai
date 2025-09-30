@@ -1,0 +1,1 @@
+[{"name":"","description":"Renders a trash icon, suitable for delete actions.","args":[{"description":"The standard SVG props.","type":null,"name":"props"}],"returns":{},"access":"public","examples":[],"render":"","properties":[],"static":false,"filePath":"trash-icon.tsx"}]

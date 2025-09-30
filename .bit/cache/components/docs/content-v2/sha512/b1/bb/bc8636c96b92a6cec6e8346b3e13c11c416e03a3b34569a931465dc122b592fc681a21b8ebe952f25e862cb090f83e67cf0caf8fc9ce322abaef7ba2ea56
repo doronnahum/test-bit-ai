@@ -1,0 +1,1 @@
+[{"name":"","description":"Defines the visual variants for the Card component.\n'default' - A flat card with a border.\n'elevated' - A card with a shadow to appear raised.","args":[],"returns":{},"access":"public","examples":[],"render":"","properties":[],"static":false,"filePath":"card-variant-type.ts"}]

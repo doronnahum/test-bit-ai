@@ -1,0 +1,48 @@
+---
+description: A page component that displays a list of specifications and allows creating new ones.
+labels: ['specifications', 'page', 'list']
+---
+
+The `SpecificationsPage` component provides a user interface for managing and viewing project specifications. It displays a list of existing specifications and includes an action to create new ones.
+
+## Usage
+
+This component is typically used within a larger application context, where users need to manage their project specifications.
+
+## Examples
+
+### Specifications List
+
+This example demonstrates how to display a list of specifications. The component fetches specification items and renders them in a list format.
+
+```jsx
+<SpecificationsPage
+  mockData={[
+    {
+      id: 'spec-1',
+      name: 'פרויקט וילה בכפר',
+      description: 'וילה מרווחת בשטח 250 מ"ר עם גינה ובריכה. המפרט מתמקד בחומרי גמר איכותיים.',
+      quantity: 1,
+      createdAt: new Date('2023-10-26T10:00:00Z').toISOString(),
+      updatedAt: new Date('2023-11-01T14:30:00Z').toISOString(),
+    },
+    {
+      id: 'spec-2',
+      name: 'שיפוץ דירה במרכז העיר',
+      description: 'שיפוץ כללי לדירת 3 חדרים, כולל החלפת צנרת, חשמל ועיצוב פנים מלא.',
+      quantity: 1,
+      createdAt: new Date('2023-09-15T08:00:00Z').toISOString(),
+      updatedAt: new Date('2023-10-20T11:00:00Z').toISOString(),
+    },
+  ]}
+/>
+```
+### Empty Specifications List
+This example shows the component's state when there are no specifications available. It displays a message prompting the user to create a new specification.
+```jsx
+<SpecificationsPage mockData={[]} />
+```
+### Loading State
+This example simulates the loading state of the component while fetching specification data.
+```jsx
+<SpecificationsPage />

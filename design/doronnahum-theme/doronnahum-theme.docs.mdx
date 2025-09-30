@@ -1,0 +1,75 @@
+---
+description: A theme providing light and dark modes with design tokens for typography, colors, spacing, sizes, and RTL direction support.
+labels: ['react', 'design', 'theme', 'rtl', 'dark mode']
+---
+
+The `DoronnahumTheme` component provides a comprehensive theming solution with support for light and dark modes, RTL text direction, and a variety of design tokens.
+
+## Get Started
+
+To use the `DoronnahumTheme` in your application, install the component and wrap your application or specific sections with it.
+
+```bash
+$ bit install doronnahum.doronnahum-theme
+```
+or using npm / yarn:
+```bash
+$ npm install @bitdev/doronnahum.doronnahum-theme
+```
+## Usage
+Wrap your application to enable the theme.
+```tsx
+<DoronnahumTheme>
+  <MyApp />
+</DoronnahumTheme>
+```
+### Basic Theme Switching
+Demonstrates how to toggle between light and dark themes using the `useThemeController` hook.
+```tsx
+function ThemeSwitcher() {
+  const { themeMode, toggleTheme } = useThemeController();
+  return (
+    <button onClick={toggleTheme}>
+      {themeMode === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+    </button>
+  );
+}
+<DoronnahumTheme>
+  <ThemeSwitcher />
+</DoronnahumTheme>
+```
+### RTL Text Direction
+Demonstrates how to toggle between RTL and LTR text directions using the `useThemeController` hook.
+```tsx
+function DirectionSwitcher() {
+  const { direction, toggleDirection } = useThemeController();
+  return (
+    <div dir={direction}>
+      <button onClick={toggleDirection}>
+        {direction === 'rtl' ? 'Switch to LTR' : 'Switch to RTL'}
+      </button>
+      <p>This text direction is {direction}</p>
+    </div>
+  );
+}
+<DoronnahumTheme>
+  <DirectionSwitcher />
+</DoronnahumTheme>
+```
+### Finish Level Styling
+Shows how to use finish level colors to style components based on economical, standard, quality, and premium levels.
+```tsx
+function FinishLevelIndicator() {
+  const theme = useTheme();
+  return (
+    <div style={{ display: 'flex', gap: '10px' }}>
+      <div style={{ backgroundColor: theme.colors.finishLevel.economical, padding: '10px' }}>Economical</div>
+      <div style={{ backgroundColor: theme.colors.finishLevel.standard, padding: '10px' }}>Standard</div>
+      <div style={{ backgroundColor: theme.colors.finishLevel.quality, padding: '10px' }}>Quality</div>
+      <div style={{ backgroundColor: theme.colors.finishLevel.premium, padding: '10px' }}>Premium</div>
+    </div>
+  );
+}
+<DoronnahumTheme>
+  <FinishLevelIndicator />
+</DoronnahumTheme>

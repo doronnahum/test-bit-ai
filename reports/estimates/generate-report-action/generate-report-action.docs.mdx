@@ -1,0 +1,33 @@
+---
+description: A button component that triggers the generation of a cost estimate report from an estimate.
+labels: ['button', 'ui', 'actions']
+---
+
+The `GenerateReportAction` component provides a user-friendly way to generate reports from estimates. It handles the generation process and navigates to the new report page upon successful creation.
+
+## Usage
+
+This component is designed to be used as an action within an estimate's context.
+
+### Default Report Button
+This example shows the default usage of the `GenerateReportAction` component. It will display a button with the text "Generate Report".
+
+```jsx
+<GenerateReportAction estimateId="est-001" />
+```
+### Custom Labeled Button
+This example shows how to customize the label of the button.
+```jsx
+<GenerateReportAction
+  estimateId="est-002"
+  label="Finalize and Generate"
+/>
+```
+### Action with Error Handling
+This example demonstrates how to handle errors that may occur during report generation. Clicking this button will trigger the `onError` callback because there's no backend.
+```jsx
+<GenerateReportAction
+  estimateId="est-003"
+  onReportGenerated={(report) => alert(`Success callback: Report ${report.id} was generated.`)}
+  onError={(error) => alert(`Error callback: ${error.message}`)}
+/>

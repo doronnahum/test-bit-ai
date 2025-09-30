@@ -1,0 +1,121 @@
+// Keyframe animation for the rotating glow effect
+@keyframes rotateGlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Keyframe animation for the subtle pulsing of the icon
+@keyframes sparklePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+.ctaContainer {
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+}
+
+// The pseudo-element creates the animated gradient border/glow
+.ctaContainer::before {
+  content: '';
+  position: absolute;
+  // The offset creates the border thickness
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  z-index: 0; // Positioned behind the button
+  background: var(--effects-gradients-primary);
+  border-radius: calc(var(--borders-radius-large) + 3px); // Slightly larger than button's radius
+  animation: rotateGlow 5s linear infinite;
+  filter: blur(10px);
+  opacity: 0.8;
+  transition: opacity var(--interactions-transitions-duration-medium)
+      var(--interactions-transitions-easing-ease-in-out),
+    filter var(--interactions-transitions-duration-medium)
+      var(--interactions-transitions-easing-ease-in-out);
+}
+
+.ctaContainer:hover::before {
+  opacity: 1;
+  filter: blur(12px);
+}
+
+.ctaButton {
+  box-sizing: border-box;
+  position: relative; // Ensures button is rendered on top of the pseudo-element glow
+  z-index: 1;
+
+  // Override base button styles for a more prominent CTA look
+  padding: var(--spacing-default) var(--spacing-xl);
+  font-size: var(--typography-sizes-heading-h6);
+  font-weight: var(--typography-font-weight-bold);
+  border-radius: var(--borders-radius-large);
+  border: none;
+  background: var(--effects-gradients-primary);
+  box-shadow: var(--effects-shadows-raised);
+
+  // Flex layout for icon and text
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-small);
+
+  // Smooth transitions for interactive effects
+  transition-property: transform, box-shadow;
+  transition-duration: var(--interactions-transitions-duration-fast);
+  transition-timing-function: var(--interactions-transitions-easing-ease-out);
+}
+
+.ctaButton:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: var(--effects-shadows-x-large);
+}
+
+.ctaButton:active {
+  transform: translateY(0) scale(1);
+  box-shadow: var(--effects-shadows-inset);
+}
+
+// Styles for the disabled state, overriding the wrapper's hover effects
+.ctaButton[disabled],
+.ctaButton[disabled]:hover {
+  transform: none;
+  box-shadow: var(--effects-shadows-raised);
+}
+.ctaContainer:has(.ctaButton[disabled]):hover::before {
+  opacity: 0.8;
+  filter: blur(10px);
+}
+
+.sparkleIcon {
+  // `fill="currentColor"` in the SVG inherits the button text color
+  animation: sparklePulse 2.5s infinite ease-in-out;
+  // Make the icon slightly smaller than the text line height
+  height: 1.2em;
+  width: 1.2em;
+}
+
+// Responsive adjustments for smaller screens
+@media (max-width: 480px) {
+  .ctaButton {
+    padding: var(--spacing-small) var(--spacing-large);
+    font-size: var(--typography-sizes-body-large);
+  }
+
+  .sparkleIcon {
+    height: 1.1em;
+    width: 1.1em;
+  }
+}

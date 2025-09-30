@@ -1,0 +1,1 @@
+[{"name":"","description":"Generates mock specification data for development and testing.","args":[],"returns":{"description":"An array of mock Specification instances.","type":null},"access":"public","examples":[],"render":"","properties":[],"static":false,"filePath":"specification.mock.ts"}]

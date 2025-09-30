@@ -1,0 +1,9 @@
+[
+  {
+    "id": {
+      "scope": "bitdev.symphony",
+      "name": "envs/symphony-env"
+    },
+    "head": "9c0a4daf314c1aa644c5c07d2137ed84ee85621e"
+  }
+]

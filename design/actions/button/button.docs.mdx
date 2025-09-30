@@ -1,0 +1,38 @@
+---
+description: A versatile and accessible button component with various styles and configurations.
+labels: ['button', 'ui', 'form']
+---
+
+The `Button` component provides a flexible way to create interactive buttons in your application. It supports different appearances, handles click events, and can render as a link when an `href` is provided.
+
+## Appearances
+
+The `appearance` prop allows you to change the visual style of the button. Available options are `primary`, `secondary`, and `tertiary`.
+
+```jsx
+<Button appearance="primary">Primary Button</Button>
+<Button appearance="secondary">Secondary Button</Button>
+<Button appearance="tertiary">Tertiary Button</Button>
+```
+## Disabled State
+The `disabled` prop disables the button, preventing user interaction and applying a visual style to indicate its disabled state.
+```jsx
+<Button appearance="primary" disabled>
+  Primary Button
+</Button>
+<Button appearance="secondary" disabled>
+  Secondary Button
+</Button>
+<Button appearance="tertiary" disabled>
+  Tertiary Button
+</Button>
+```
+## Button as Link
+When the `href` prop is provided, the `Button` component renders as an anchor (`<a>`) tag, allowing it to act as a link. The `external` prop opens the link in a new tab.
+```jsx
+<Button href="/internal-link" appearance="primary">
+  Internal Link
+</Button>
+<Button href="https://www.example.com" appearance="tertiary" external>
+  External Link
+</Button>

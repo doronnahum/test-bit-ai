@@ -1,0 +1,47 @@
+---
+description: A versatile and accessible paragraph component that prioritizes readability and consistent typography. Accept element, children, and className. Ensure proper styling for the Hebrew language.
+labels: ['paragraph', 'ui', 'typography']
+---
+
+## Basic Usage
+
+This example demonstrates the basic usage of the `Paragraph` component with Hebrew text.
+
+```jsx
+<Paragraph>
+  התכנון הראשוני. המטרה היא לצמצם את חוסר הוודאות, להעצים את הבונה הפרטי, ולשמש כלי עזר משמעותי לקבלת החלטות. לכל פריט במפרט משוייך טווח עלות בהתאם לרמת הגימור — כך שאומדן משקף את הציפיות העיצוביות/תקציביות.
+</Paragraph>
+```
+## Different Elements
+This example shows how to use different HTML elements with the `Paragraph` component.
+```jsx
+<Paragraph>
+  זוהי פסקה רגילה המשתמשת באלמנט ברירת המחדל ('p').
+</Paragraph>
+<Paragraph element="div">
+  זוהי פסקה המשתמשת באלמנט 'div'. שימושי לעטיפת תוכן שאינו בהכרח פסקה סמנטית.
+</Paragraph>
+<div>
+  <Paragraph element="span">
+    קטע טקסט זה הוא 'span'.
+  </Paragraph>
+  <Paragraph element="span">
+    הוא נשאר באותה שורה עם הקטע הקודם.
+  </Paragraph>
+</div>
+```
+## Custom Styling
+This example demonstrates how to apply custom styles to the `Paragraph` component.
+```jsx
+<Paragraph
+  style={{
+    fontSize: 'var(--typography-sizes-body-large)',
+    color: 'var(--colors-primary)',
+    fontWeight: 'var(--typography-font-weight-bold)',
+  }}
+>
+  אפשר לדלג על שאלות, לגלול ולשנות תשובות; שינוי יעדכן את האומדן בזמן אמת.
+</Paragraph>
+<Paragraph>
+  תשובה "לא ידוע" תגרור הערכת ברירת מחדל/טמפלט מבוסס שוק. הצגת אומדן עדכני וגרף חזותי של חלוקת התקציב לאורך התהליך.
+</Paragraph>

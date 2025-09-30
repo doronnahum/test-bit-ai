@@ -1,0 +1,89 @@
+.signupPage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: var(--spacing-xl);
+  background-color: var(--colors-surface-background);
+  background-image: var(--effects-gradients-radial);
+  box-sizing: border-box;
+}
+
+.formContainer {
+  background-color: var(--colors-surface-primary);
+  padding: var(--spacing-x4);
+  border-radius: var(--borders-radius-large);
+  box-shadow: var(--effects-shadows-x-large);
+  width: 100%;
+  max-width: 450px;
+  gap: var(--spacing-large);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--borders-default-color);
+}
+
+.title {
+  color: var(--colors-text-default);
+}
+
+.subtitle {
+  color: var(--colors-text-secondary);
+  font-size: var(--typography-sizes-body-large);
+  margin: 0;
+  margin-top: calc(-1 * var(--spacing-small));
+  margin-bottom: var(--spacing-large);
+}
+
+.form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.inputGroup {
+  width: 100%;
+}
+
+.submitButton {
+  width: 100%;
+  padding-top: var(--spacing-default);
+  padding-bottom: var(--spacing-default);
+  font-size: var(--typography-sizes-body-large);
+  font-weight: var(--typography-font-weight-medium);
+}
+
+.errorMessage {
+  color: var(--colors-status-negative);
+  background-color: var(--colors-status-negative-subtle);
+  border: 1px solid var(--colors-status-negative);
+  border-radius: var(--borders-radius-medium);
+  padding: var(--spacing-small) var(--spacing-default);
+  font-size: var(--typography-sizes-body-default);
+  margin: 0;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .signupPage {
+    padding: var(--spacing-large);
+    background-image: none;
+  }
+  
+  .formContainer {
+    padding: var(--spacing-large);
+    box-shadow: none;
+    border: none;
+    background-color: transparent;
+  }
+
+  .title {
+    font-size: var(--typography-sizes-heading-h3);
+  }
+
+  .subtitle {
+    font-size: var(--typography-sizes-body-default);
+  }
+}

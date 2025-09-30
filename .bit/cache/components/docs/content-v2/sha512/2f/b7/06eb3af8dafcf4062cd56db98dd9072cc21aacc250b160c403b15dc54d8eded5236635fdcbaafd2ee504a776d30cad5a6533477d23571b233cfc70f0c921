@@ -1,0 +1,1 @@
+[{"name":"","description":"Renders a sun icon, typically used to represent the light theme.","args":[{"description":"Standard SVG props.","type":null,"name":"props"}],"returns":{},"access":"public","examples":[],"render":"","properties":[],"static":false,"filePath":"sun-icon.tsx"}]

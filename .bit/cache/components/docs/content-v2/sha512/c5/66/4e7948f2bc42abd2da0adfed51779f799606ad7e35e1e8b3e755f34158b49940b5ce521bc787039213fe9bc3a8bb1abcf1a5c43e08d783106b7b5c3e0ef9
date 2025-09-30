@@ -1,0 +1,1 @@
+[{"name":"","description":"Creates an array of mock EstimateItem instances for testing and development.","args":[],"returns":{"description":"An array of mock estimate items.","type":"Array<EstimateItem>"},"access":"public","examples":[],"render":"","properties":[],"static":false,"filePath":"estimate-item.mock.ts"}]

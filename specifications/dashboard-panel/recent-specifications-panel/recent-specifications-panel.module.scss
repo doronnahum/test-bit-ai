@@ -1,0 +1,60 @@
+.recentSpecificationsPanel {
+  // This component leverages PanelCard, so most container styles are inherited.
+  // Specific styles are for the content rendered within the card's description.
+}
+
+.panelContent {
+  width: 100%;
+  box-sizing: border-box; // Added to prevent overflow with padding/border
+}
+
+.specList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-default);
+}
+
+.specItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-default);
+  padding-bottom: var(--spacing-default);
+  border-bottom: var(--borders-default-width) var(--borders-default-style) var(--borders-default-color);
+  transition: background-color var(--interactions-transitions-duration-fast);
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+.specLink {
+  // Truncate long specification names to prevent layout issues.
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-grow: 1;
+}
+
+.updatedAt {
+  font-size: var(--typography-sizes-body-small);
+  color: var(--colors-text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.loading,
+.error,
+.empty {
+  color: var(--colors-text-secondary);
+  text-align: center;
+  padding: var(--spacing-large) 0;
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

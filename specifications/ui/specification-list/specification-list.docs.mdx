@@ -1,0 +1,103 @@
+---
+description: A component to display a list of specifications with name, description, and a link to the detail page.
+labels: ['list', 'specification', 'ui']
+---
+
+## Basic Usage
+
+This example shows a basic specification list with a few items.
+
+```jsx
+<SpecificationList
+  specifications={[
+    {
+      id: '1',
+      name: 'Specification 1',
+      description: 'Description for specification 1.',
+      items: [],
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    },
+    {
+      id: '2',
+      name: 'Specification 2',
+      description: 'Description for specification 2.',
+      items: [],
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    },
+  ]}
+/>
+```
+## Specification List with Multiple Items
+This example shows how the specification list adapts to a larger number of items.
+```jsx
+<SpecificationList
+  specifications={[
+    {
+      id: '1',
+      name: 'Specification 1',
+      description: 'Description for specification 1.',
+      items: [],
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    },
+    {
+      id: '2',
+      name: 'Specification 2',
+      description: 'Description for specification 2.',
+      items: [],
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    },
+    {
+      id: '3',
+      name: 'Specification 3',
+      description: 'Description for specification 3.',
+      items: [],
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    },
+    {
+      id: '4',
+      name: 'Specification 4',
+      description: 'Description for specification 4.',
+      items: [],
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    },
+  ]}
+/>
+```
+## Specification List with Varying Content
+This example demonstrates the component's ability to handle specifications with varying lengths of titles and descriptions.
+```jsx
+<SpecificationList
+  specifications={[
+    {
+      id: 'short-1',
+      name: 'Short Spec',
+      description: 'A brief description.',
+      items: [],
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    },
+    {
+      id: 'long-desc-2',
+      name: 'Spec with Long Description',
+      description:
+        'This is a specification with a very long description to showcase how the component handles text overflow and multiline descriptions. It should gracefully truncate the text.',
+      items: [],
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    },
+    {
+      id: 'long-title-3',
+      name: 'Specification with a very long title',
+      description: 'Short description.',
+      items: [],
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    },
+  ]}
+/>

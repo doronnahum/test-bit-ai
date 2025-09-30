@@ -1,0 +1,50 @@
+---
+description: 'A generic icon component for composing consistent icons.'
+labels: ['icon', 'svg', 'ui']
+---
+
+
+The `Icon` component serves as a flexible and generic wrapper for SVG icons, ensuring consistency in styling and behavior across your application. It accepts standard SVG props, a `size` property, and an `onClick` event handler.
+
+### Component usage
+
+To create an icon, wrap your SVG `path` (or other SVG elements) with the `Icon` component.
+
+```jsx
+<Icon>
+  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+</Icon>
+```
+### Basic Example
+A standard icon with default props (24px size and `currentColor` for fill).
+<BasicIcon />
+### Sizing
+Control the icon's dimensions using the `size` prop. It accepts both numbers (for pixels) and string values (e.g., `'2rem'`).
+```jsx
+<Icon size={16}>
+  <path d="..." />
+</Icon>
+<Icon size="3rem">
+  <path d="..." />
+</Icon>
+```
+<SizedIcons />
+### Coloring
+The icon's color can be set via the `fill` prop. It defaults to `currentColor`, inheriting the text color of its parent. You can provide any valid CSS color, including CSS variables from your theme.
+```jsx
+<Icon fill="var(--colors-primary)">
+  <path d="..." />
+</Icon>
+<Icon fill="#FF0000">
+  <path d="..." />
+</Icon>
+```
+<ColoredIcons />
+### Interactivity
+By providing an `onClick` handler, the icon becomes interactive, displaying a pointer cursor on hover.
+```jsx
+<Icon onClick={() => alert('Icon clicked!')}>
+  <path d="..." />
+</Icon>
+```
+<ClickableIcon />

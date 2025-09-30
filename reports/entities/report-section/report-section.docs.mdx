@@ -1,0 +1,64 @@
+---
+description: A data entity for a report section, including properties such as section title, content, and section type.
+labels: ['report-section', 'entity']
+---
+
+A component for a ReportSection entity, supports serialization and de-serialization of ReportSection objects and can be used from
+both backend and frontend.
+
+## Get started
+
+Install and use the component in your code:
+
+```ts
+import { ReportSection } from './report-section.js';
+import { ReportSectionType } from './report-section-type.js';
+const reportSection = new ReportSection(
+  'Section Title',
+  'Section Content',
+  'EXPLANATORY_REPORT'
+);
+```
+
+## Usage examples
+### Specification List Section
+A report section displaying a specification list.
+```ts
+import { ReportSection } from './report-section.js';
+const specificationList = [
+  { item: 'Foundation', quantity: 1, unit: 'lot' },
+  { item: 'Framing', quantity: 200, unit: 'sqm' },
+];
+const section = new ReportSection(
+  'Work Specification',
+  specificationList,
+  'SPECIFICATION_LIST'
+);
+console.log(section.toObject());
+```
+### Cost Estimate Section
+A report section displaying a cost estimate.
+```ts
+import { ReportSection } from './report-section.js';
+const costEstimate = [
+  { category: 'Shell', cost: 150000 },
+  { category: 'Finishes', cost: 120000 },
+];
+const section = new ReportSection(
+  'Cost Estimate',
+  costEstimate,
+  'COST_ESTIMATE'
+);
+console.log(section.toObject());
+```
+### Explanatory Report Section
+A report section displaying an explanatory report.
+```ts
+import { ReportSection } from './report-section.js';
+const explanatoryContent = 'This report outlines the assumptions and decisions made during the planning phase. Market rates are based on Q1 2024 data.';
+const section = new ReportSection(
+  'Explanatory Report',
+  explanatoryContent,
+  'EXPLANATORY_REPORT'
+);
+console.log(section.toObject());

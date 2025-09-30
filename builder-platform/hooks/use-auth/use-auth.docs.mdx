@@ -1,0 +1,77 @@
+---
+description: A comprehensive hook for managing user authentication state. It provides methods for user login, signup, logout, and password reset.
+labels: ['hook', 'auth', 'authentication', 'user']
+---
+
+The `useAuth` hook simplifies user authentication management within your application. It provides a set of methods to handle common authentication tasks, such as logging in, signing up, logging out, and updating passwords.
+
+## Usage
+
+### Basic Authentication
+
+This example demonstrates how to use the `useAuth` hook to manage user login and logout.
+
+```tsx
+const AuthComponent = () => {
+  const { user, login, logout } = useAuth();
+  const handleLogin = async () => {
+    try {
+      await login({ email: 'test@example.com', password: 'password123' });
+    } catch (error) {
+      console.error('Login failed:', error);
+    }
+  };
+  const handleLogout = async () => {
+    await logout();
+  };
+  return (
+    <div>
+      {user ? (
+        <div>
+          <p>Welcome, {user.username}!</p>
+          <button onClick={handleLogout}>Logout</button>
+        </div>
+      ) : (
+        <button onClick={handleLogin}>Login</button>
+      )}
+    </div>
+  );
+};
+```
+### User Registration
+This example shows how to use the signup method to register a new user.
+```tsx
+const SignupComponent = () => {
+  const { signup } = useAuth();
+  const handleSignup = async () => {
+    try {
+      await signup({ email: 'test@example.com', password: 'password123', name: 'Test User' });
+    } catch (error) {
+      console.error('Signup failed:', error);
+    }
+  };
+  return (
+    <div>
+      <button onClick={handleSignup}>Signup</button>
+    </div>
+  );
+};
+```
+### Update Password
+This example shows how to update the current user's password.
+```tsx
+const UpdatePasswordComponent = () => {
+  const { updatePassword } = useAuth();
+  const handleUpdatePassword = async () => {
+    try {
+      await updatePassword({ password: 'newPassword123' });
+    } catch (error) {
+      console.error('Password update failed:', error);
+    }
+  };
+  return (
+    <div>
+      <button onClick={handleUpdatePassword}>Update Password</button>
+    </div>
+  );
+};

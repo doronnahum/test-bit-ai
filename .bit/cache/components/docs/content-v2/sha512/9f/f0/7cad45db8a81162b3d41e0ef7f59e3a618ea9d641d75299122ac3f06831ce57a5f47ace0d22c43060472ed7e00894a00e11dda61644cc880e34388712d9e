@@ -1,0 +1,1 @@
+[{"filePath":"user-icon.tsx","name":"UserIcon","description":"A simple user icon component.","properties":[{"name":"className","description":"","required":false,"type":"string"}],"access":"public","methods":[],"args":[],"examples":[]}]

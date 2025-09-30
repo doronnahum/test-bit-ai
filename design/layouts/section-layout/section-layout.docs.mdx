@@ -1,0 +1,36 @@
+---
+description: A visually striking, adaptable page section component that elevates content presentation.
+labels: ['layout', 'section', 'ui']
+---
+
+The SectionLayout component provides a consistent layout structure with an optional header (caption, title, subtitle) and a content area.
+
+## Basic Usage
+
+This example demonstrates a simple section layout with a title, subtitle, and content.
+
+```jsx
+<SectionLayout
+  title="Section Title"
+  subtitle="This is a subtitle for the section."
+>
+  <div>Content of the section goes here.</div>
+</SectionLayout>
+```
+## Full Header Example
+This example showcases a section layout with a caption, title, and subtitle.
+```jsx
+<SectionLayout
+  caption="Section Caption"
+  title="Section Title"
+  subtitle="This is a subtitle for the section."
+>
+  <div>Content of the section goes here.</div>
+</SectionLayout>
+```
+## Content Only
+This example demonstrates a section layout with only content.
+```jsx
+<SectionLayout>
+  <div>Content of the section goes here.</div>
+</SectionLayout>

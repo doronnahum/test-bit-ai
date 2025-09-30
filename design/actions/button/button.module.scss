@@ -1,0 +1,80 @@
+.button {
+  box-sizing: border-box; // Added to prevent layout overflow
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--typography-font-family);
+  font-weight: var(--typography-font-weight-medium);
+  font-size: var(--typography-sizes-body-default);
+  padding: var(--spacing-small) var(--spacing-large);
+  border-radius: var(--borders-radius-medium);
+  border: var(--borders-default-width) solid transparent;
+  cursor: var(--interactions-cursor-pointer);
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  line-height: var(--typography-line-height-base);
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: var(--interactions-transitions-duration-fast);
+  transition-timing-function: var(--interactions-transitions-easing-ease-in-out);
+}
+
+.primary {
+  background-color: var(--colors-primary);
+  color: var(--colors-text-inverse);
+  border-color: var(--colors-primary);
+}
+
+.primary:hover {
+  background-color: var(--colors-primary-hover);
+  border-color: var(--colors-primary-hover);
+  box-shadow: var(--effects-shadows-small);
+}
+
+.primary:active {
+  background-color: var(--colors-primary-active);
+  border-color: var(--colors-primary-active);
+}
+
+.secondary {
+  background-color: var(--colors-secondary);
+  color: var(--colors-text-inverse);
+  border-color: var(--colors-secondary);
+}
+
+.secondary:hover {
+  background-color: var(--colors-secondary-hover);
+  border-color: var(--colors-secondary-hover);
+  box-shadow: var(--effects-shadows-small);
+}
+
+.secondary:active {
+  background-color: var(--colors-secondary-active);
+  border-color: var(--colors-secondary-active);
+}
+
+.tertiary {
+  background-color: transparent;
+  color: var(--colors-primary);
+  border-color: var(--colors-primary);
+}
+
+.tertiary:hover {
+  background-color: var(--colors-primary);
+  color: var(--colors-text-inverse) !important;
+  border-color: var(--colors-primary);
+  box-shadow: var(--effects-shadows-small);
+}
+
+.tertiary:active {
+  background-color: var(--colors-primary-active);
+  color: var(--colors-text-inverse) !important;
+  border-color: var(--colors-primary-active);
+}
+
+.disabled {
+  opacity: var(--effects-opacity-disabled);
+  cursor: var(--interactions-cursor-disabled);
+  pointer-events: none;
+  box-shadow: none;
+}

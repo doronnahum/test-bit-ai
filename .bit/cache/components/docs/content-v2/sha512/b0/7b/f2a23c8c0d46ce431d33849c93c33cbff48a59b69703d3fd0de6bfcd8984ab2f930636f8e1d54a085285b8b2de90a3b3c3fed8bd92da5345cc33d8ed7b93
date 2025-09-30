@@ -1,0 +1,1 @@
+[{"filePath":"chevron-down-icon.tsx","name":"ChevronDownIcon","description":"A chevron down icon component, typically used to indicate a dropdown menu.","properties":[{"name":"className","description":"","required":false,"type":"string"}],"access":"public","methods":[],"args":[],"examples":[]}]

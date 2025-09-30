@@ -1,0 +1,40 @@
+---
+description: An AI Provider implementation for interacting with OpenAI models.
+labels: ['ai-provider', 'openai']
+---
+
+The `OpenAiProvider` class provides a way to interact with OpenAI models, handling both standard and streaming requests. It supports initializing with an API key directly or using the `OPENAI_API_KEY` environment variable.
+
+## Initialization
+
+You can initialize the `OpenAiProvider` with an API key passed in the options, or it will attempt to use the `OPENAI_API_KEY` environment variable.
+
+```typescript
+const provider = new OpenAiProvider({ apiKey: 'YOUR_API_KEY' });
+```
+Or, using the environment variable:
+```typescript
+const provider = new OpenAiProvider();
+```
+## Making a Request
+To make a request, you need to create an `AiModelRequest` object with the desired prompt and options, including the model, temperature, and maximum tokens.
+```typescript
+const request: AiModelRequest = {
+  prompt: 'Translate to french: Hello world',
+  options: { model: 'gpt-4', temperature: 0.7 },
+};
+const response = await provider.request(request);
+```
+The `request` method returns a promise that resolves to the AI model's response, containing the generated text and metadata.
+## Streaming Request
+The `OpenAiProvider` supports streaming responses, allowing you to handle chunks of the response as they are generated.
+To enable streaming, set the `stream` option in the `AiModelRequest` to a callback function that will be called with each chunk of the response.
+```typescript
+const request: AiModelRequest = {
+  prompt: 'Write a poem about the sea',
+  options: { model: 'gpt-4' },
+  stream: (chunk: string) => {
+    console.log(chunk);
+  },
+};
+const response = await provider.request(request);

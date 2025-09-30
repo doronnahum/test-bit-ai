@@ -1,0 +1,190 @@
+---
+description: A flexible and accessible dropdown component that renders interactive content within a visually distinct overlay.
+labels: ['dropdown', 'ui', 'interactive']
+---
+
+## Basic Dropdown
+
+This example demonstrates a simple dropdown with a placeholder button that toggles the visibility of a list of options.
+
+```jsx
+() => {
+  const [isOpen, setIsOpen] = React.useState(false);
+  const containerStyle = {
+    padding: 'var(--spacing-large) var(--spacing-x4)',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 'var(--spacing-x4)',
+    height: '300px',
+  };
+  const placeholderButtonStyle = {
+    fontFamily: 'var(--typography-font-family)',
+    fontSize: 'var(--typography-sizes-body-default)',
+    padding: 'var(--spacing-small) var(--spacing-default)',
+    border: 'var(--borders-default-width) var(--borders-default-style) var(--borders-default-color)',
+    borderRadius: 'var(--borders-radius-medium)',
+    backgroundColor: 'var(--colors-surface-primary)',
+    color: 'var(--colors-text-default)',
+    cursor: 'var(--interactions-cursor-pointer)',
+    transition: 'background-color var(--interactions-transitions-duration-fast)',
+  };
+  const dropdownContentStyle = {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 'var(--spacing-small)',
+  };
+  const menuItemStyle = {
+    fontFamily: 'var(--typography-font-family)',
+    padding: 'var(--spacing-small)',
+    borderRadius: 'var(--borders-radius-small)',
+    cursor: 'var(--interactions-cursor-pointer)',
+    textAlign: 'right',
+    color: 'var(--colors-text-default)',
+    backgroundColor: 'transparent',
+    border: 'none',
+    width: '100%'
+  };
+  return (
+    <div style={containerStyle}>
+      <Dropdown
+        open={isOpen}
+        onClick={() => setIsOpen(!isOpen)}
+        placeholder={<button style={placeholderButtonStyle}>בחר רמת גימור</button>}
+      >
+        <div style={dropdownContentStyle}>
+          <button style={menuItemStyle}>חסכוני: 6,000–8,000 ₪/מ"ר</button>
+          <button style={menuItemStyle}>סטנדרט: 8,000–11,000 ₪/מ"ר</button>
+          <button style={menuItemStyle}>איכותי: 11,000–15,000 ₪/מ"ר</button>
+          <button style={menuItemStyle}>פרימיום: 15,000 ₪/מ"ר ומעלה</button>
+        </div>
+      </Dropdown>
+    </div>
+  );
+}
+```
+
+## Right-Aligned Dropdown
+
+This example showcases a dropdown that aligns its content to the right of the placeholder, useful for right-to-left layouts or specific design requirements.
+
+```jsx
+() => {
+  const [isOpen, setIsOpen] = React.useState(false);
+  const containerStyle = {
+    padding: 'var(--spacing-large) var(--spacing-x4)',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 'var(--spacing-x4)',
+    height: '300px',
+    alignItems: 'flex-end'
+  };
+  const placeholderButtonStyle = {
+    fontFamily: 'var(--typography-font-family)',
+    fontSize: 'var(--typography-sizes-body-default)',
+    padding: 'var(--spacing-small) var(--spacing-default)',
+    border: 'var(--borders-default-width) var(--borders-default-style) var(--borders-default-color)',
+    borderRadius: 'var(--borders-radius-medium)',
+    backgroundColor: 'var(--colors-surface-primary)',
+    color: 'var(--colors-text-default)',
+    cursor: 'var(--interactions-cursor-pointer)',
+    transition: 'background-color var(--interactions-transitions-duration-fast)',
+  };
+  const dropdownContentStyle = {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 'var(--spacing-small)',
+  };
+  const menuItemStyle = {
+    fontFamily: 'var(--typography-font-family)',
+    padding: 'var(--spacing-small)',
+    borderRadius: 'var(--borders-radius-small)',
+    cursor: 'var(--interactions-cursor-pointer)',
+    textAlign: 'right',
+    color: 'var(--colors-text-default)',
+    backgroundColor: 'transparent',
+    border: 'none',
+    width: '100%'
+  };
+  return (
+    <div style={containerStyle}>
+      <Dropdown
+        open={isOpen}
+        onClick={() => setIsOpen(!isOpen)}
+        openPosition="bottom-right"
+        placeholder={<button style={placeholderButtonStyle}>אפשרויות</button>}
+      >
+        <div style={dropdownContentStyle}>
+          <button style={menuItemStyle}>שמור גרסה</button>
+          <button style={menuItemStyle}>שתף אומדן</button>
+          <button style={menuItemStyle}>הדפס דוח</button>
+        </div>
+      </Dropdown>
+    </div>
+  );
+}
+```
+
+## Rich Content Dropdown
+
+This example demonstrates a dropdown containing more complex content, such as images, headings, and paragraphs, providing a richer user experience.
+
+```jsx
+() => {
+  const [isOpen, setIsOpen] = React.useState(true);
+  const containerStyle = {
+    padding: 'var(--spacing-large) var(--spacing-x4)',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 'var(--spacing-x4)',
+    height: '300px',
+  };
+  const placeholderButtonStyle = {
+    fontFamily: 'var(--typography-font-family)',
+    fontSize: 'var(--typography-sizes-body-default)',
+    padding: 'var(--spacing-small) var(--spacing-default)',
+    border: 'var(--borders-default-width) var(--borders-default-style) var(--borders-default-color)',
+    borderRadius: 'var(--borders-radius-medium)',
+    backgroundColor: 'var(--colors-surface-primary)',
+    color: 'var(--colors-text-default)',
+    cursor: 'var(--interactions-cursor-pointer)',
+    transition: 'background-color var(--interactions-transitions-duration-fast)',
+  };
+  const richContentStyle = {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 'var(--spacing-default)',
+    alignItems: 'center',
+    padding: 'var(--spacing-small)'
+  };
+  
+  const imageStyle = {
+      width: '100%',
+      height: 'auto',
+      borderRadius: 'var(--borders-radius-medium)',
+      marginBottom: 'var(--spacing-small)'
+  };
+  return (
+    <div style={containerStyle}>
+      <Dropdown
+        open={isOpen}
+        onClick={() => setIsOpen(!isOpen)}
+        placeholder={<button style={placeholderButtonStyle}>פתח תפריט מידע</button>}
+      >
+        <div style={richContentStyle}>
+          <img 
+              src="https://images.unsplash.com/photo-1587401511935-a7f87afadf2f?ixid=M3w3MDc2NDF8MHwxfHNlYXJjaHwxfHxpbnRlcmFjdGl2ZSUyMGRhc2hib2Fyb3JkCUyMHdpdGglMjBkYXRhJTIwb3ZlcmxheXxlbnwxfDB8fGJsdWV8MTc1OTE2NTk0NHww&ixlib=rb-4.1.0" 
+              alt="Data analysis chart"
+              style={imageStyle}
+          />
+          <h4 style={{ margin: 0, fontFamily: 'var(--typography-font-family)', fontSize: 'var(--typography-sizes-heading-h5)' }}>יועץ AI</h4>
+          <p style={{ margin: 0, textAlign: 'center', color: 'var(--colors-text-secondary)', fontSize: 'var(--typography-sizes-body-small)' }}>
+             היועץ יכול לספק מידע נוסף, יתרונות וחסרונות, ומשמעויות של החלטות שונות.
+          </p>
+          <button style={{...placeholderButtonStyle, width: '100%', backgroundColor: 'var(--colors-primary)', color: 'var(--colors-text-inverse)'}}>
+              התחל שיחה
+          </button>
+        </div>
+      </Dropdown>
+    </div>
+  );
+}

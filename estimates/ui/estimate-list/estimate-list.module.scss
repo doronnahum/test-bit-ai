@@ -1,0 +1,57 @@
+.estimateList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--spacing-large);
+}
+
+.cardLink {
+  display: flex;
+  text-decoration: none;
+  color: inherit;
+  transition: all var(--interactions-transitions-duration-fast) ease-in-out;
+
+  & > * {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Disable the Link component's underline hover effect */
+  &:hover {
+    color: inherit;
+
+    &::after {
+      transform: scaleX(0);
+    }
+  }
+}
+
+.description {
+  color: var(--colors-text-secondary);
+  /* Truncate long descriptions to keep card heights more consistent */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 60px; /* Approximate height for 3 lines */
+}
+
+.footerContent {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+}
+
+.date {
+  font-size: var(--typography-sizes-body-small);
+  color: var(--colors-text-secondary);
+  font-weight: var(--typography-font-weight-medium);
+}
+
+@media (max-width: 768px) {
+  .estimateList {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-default);
+  }
+}

@@ -1,0 +1,71 @@
+---
+description: A component to display a list of reports with name, description, creation date, and a link to the report detail page.
+labels: ['report', 'list', 'ui']
+---
+
+## Component Usage
+
+The `ReportList` component is used to display a list of reports. Each report item includes the report name, description, creation date, and a link to the report detail page.
+
+### Basic Report List
+This example demonstrates the basic usage of the `ReportList` component, displaying a list of reports with their details.
+ 
+
+```jsx
+<ReportList hookOptions={{ mockData: [
+  {
+    id: '1',
+    name: 'Initial Specification Report',
+    type: 'SPECIFICATION',
+    createdAt: new Date('2023-10-26T10:00:00Z').toISOString(),
+    updatedAt: new Date('2023-10-26T10:00:00Z').toISOString(),
+    data: {
+      description: 'A detailed work specification for the new residential project, outlining all materials and construction phases. Generated to provide a clear roadmap for contractors.',
+      specificationId: 'spec-001',
+      sections: [],
+    },
+  },
+  {
+    id: '2',
+    name: 'Q4 Cost Estimate',
+    type: 'COST_ESTIMATE',
+    createdAt: new Date('2023-11-15T14:30:00Z').toISOString(),
+    updatedAt: new Date('2023-11-15T14:30:00Z').toISOString(),
+    data: {
+      description: 'Cost estimate based on the "Standard" finishing level. This report breaks down expenses for labor, materials, and permits, reflecting current market prices.',
+      estimateId: 'est-001',
+      sections: [],
+    },
+  },
+] }} />
+```
+### Report List with Title
+This example shows how to add a title to the `ReportList` component, providing context for the displayed reports.
+ 
+```jsx
+<ReportList 
+  title="Your Project Documents" 
+  hookOptions={{ mockData: [
+    {
+      id: '1',
+      name: 'Initial Specification Report',
+      type: 'SPECIFICATION',
+      createdAt: new Date('2023-10-26T10:00:00Z').toISOString(),
+      updatedAt: new Date('2023-10-26T10:00:00Z').toISOString(),
+      data: {
+        description: 'A detailed work specification for the new residential project.',
+        specificationId: 'spec-001',
+        sections: [],
+      },
+    },
+  ] }} 
+/>
+```
+### Empty Report List
+This example demonstrates the `ReportList` component when there are no reports to display, showing a "No reports found" message.
+ 
+```jsx
+<ReportList 
+  title="Archived Reports" 
+  hookOptions={{ mockData: [] }} 
+/>

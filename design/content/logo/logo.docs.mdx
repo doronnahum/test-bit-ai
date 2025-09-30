@@ -1,0 +1,37 @@
+---
+description: A versatile and brand-conscious logo component tailored for Acme, with the ability to adapt to diverse presentation needs.
+labels: ['logo', 'ui', 'brand']
+---
+
+The Logo component is designed for Acme, offering flexibility in displaying the company's brand across various contexts. It supports a default logo, customizable text, and an optional image-based logo.
+
+## Basic Usage
+
+By default, the Logo component renders the Acme logo with the company name.
+
+```jsx
+<Logo />
+```
+## Custom Name and Slogan
+You can customize the logo with a different name and slogan to reflect sub-brands or specific campaigns.
+```jsx
+<Logo name="Acme Build" slogan="Plan. Build. Succeed." />
+```
+## Image Logo
+The logo can be replaced with an image by providing a `src` prop. You can also adjust the size of the logo using the `logoSize` prop.
+```jsx
+<Logo
+  name="BlueWave"
+  slogan="Riding the Digital Tide"
+  src="https://images.unsplash.com/photo-1633544325196-bcf8bf81ead0?ixid=M3w3MDc2NDF8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMG1pbmltYWxpc3QlMjBsb2dvJTIwZGVzaWdufGVufDF8Mnx8Ymx1ZXwxNzU5MTY2MzI2fDA&ixlib=rb-4.1.0"
+  logoSize={40}
+/>
+```
+## Minimal Logo
+For simplified displays, you can use the `minimal` prop to show only the logo image, without the name or slogan.
+```jsx
+<Logo
+  minimal
+  src="https://images.unsplash.com/photo-1700587085877-733fe66eef0e?ixid=M3w3MDc2NDF8MHwxfHNlYXJjaHw1fHxhYnN0cmFjdCUyMG1pbmltYWxpc3QlMjBsb2dvJTIwZGVzaWdufGVufDF8Mnx8Ymx1ZXwxNzU5MTY2MzI2fDA&ixlib=rb-4.1.0"
+  logoSize={48}
+/>

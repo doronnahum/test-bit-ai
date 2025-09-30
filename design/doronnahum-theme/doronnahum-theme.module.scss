@@ -1,0 +1,23 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap');
+
+.doronnahumTheme {
+  // use a font family here to apply a default font
+  // on theme childs.
+  font-family: var(--typography-font-family);
+
+  // use the theme background color to apply for all
+  // components in your tree.
+  background-color: var(--colors-surface-background);
+  color: var(--colors-text-primary);
+  box-sizing: border-box;
+}
+
+:global {
+  body {
+    margin: 0;
+  }
+  
+  *, *::before, *::after {
+    box-sizing: inherit;
+  }
+}

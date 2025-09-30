@@ -1,0 +1,49 @@
+.specificationsPage {
+  width: 100%;
+  box-sizing: border-box; // Ensure no overflow with padding/border
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-xl);
+  flex-wrap: wrap;
+  gap: var(--spacing-large);
+}
+
+.createButton {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-small);
+}
+
+.content {
+  width: 100%;
+}
+
+.centeredMessage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-xl);
+  font-family: var(--typography-font-family);
+  color: var(--colors-text-secondary);
+  font-size: var(--typography-sizes-body-large);
+  text-align: center;
+  min-height: 200px;
+  background-color: var(--colors-surface-primary);
+  border-radius: var(--borders-radius-large);
+}
+
+@media (max-width: 480px) {
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+
+    > button {
+      justify-content: center;
+    }
+  }
+}

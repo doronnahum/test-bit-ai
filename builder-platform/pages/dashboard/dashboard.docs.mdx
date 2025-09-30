@@ -1,0 +1,45 @@
+---
+description: A dashboard component for the Builder platform main page. Accept and allow to configure a list of panel cards to display in a flex layout. Render placeholder panels when layout is empty.
+labels: ['dashboard', 'layout', 'panel']
+---
+
+## Basic Dashboard
+
+Renders a dashboard with default panels. Useful for a quick setup when specific panels are not required.
+
+```jsx
+<Dashboard />
+```
+## Dashboard with Title
+Demonstrates how to add a title to the dashboard for better context and clarity.
+```jsx
+<Dashboard title="Builder Platform Control Center" />
+```
+## Custom Panels Dashboard
+Shows how to customize the dashboard with specific panels, each containing a unique icon, title, description, and action.
+```jsx
+const customPanels = [
+  {
+    name: 'blueprint-analysis',
+    icon: <div>Blueprint Icon</div>,
+    title: 'Blueprint Analysis',
+    description: 'Review the initial design for six properties.',
+    action: <button type="button">Analyze Blueprint</button>,
+  },
+  // ... more panels
+];
+<Dashboard title="My Projects" panels={customPanels} />
+```
+## Single Panel Dashboard
+A focused dashboard featuring only one panel, ideal for highlighting a specific task or piece of information.
+```jsx
+const customPanels = [
+  {
+    name: 'blueprint-analysis',
+    icon: <div>Blueprint Icon</div>,
+    title: 'Blueprint Analysis',
+    description: 'Review the initial design for six properties.',
+    action: <button type="button">Analyze Blueprint</button>,
+  },
+];
+<Dashboard title="Focus: Blueprint Analysis" panels={[customPanels[0]]} />

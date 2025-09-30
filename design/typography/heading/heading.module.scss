@@ -1,0 +1,37 @@
+.heading {
+  font-family: var(--typography-font-family);
+  color: var(--colors-text-default);
+  margin: 0;
+  line-height: var(--typography-line-height-heading);
+  box-sizing: border-box; // Ensure consistent box model
+}
+
+.level1 {
+  font-size: var(--typography-sizes-heading-h1);
+  font-weight: var(--typography-font-weight-bold);
+}
+
+.level2 {
+  font-size: var(--typography-sizes-heading-h2);
+  font-weight: var(--typography-font-weight-bold);
+}
+
+.level3 {
+  font-size: var(--typography-sizes-heading-h3);
+  font-weight: var(--typography-font-weight-semi-bold);
+}
+
+.level4 {
+  font-size: var(--typography-sizes-heading-h4);
+  font-weight: var(--typography-font-weight-semi-bold);
+}
+
+.level5 {
+  font-size: var(--typography-sizes-body-large);
+  font-weight: var(--typography-font-weight-medium);
+}
+
+.level6 {
+  font-size: var(--typography-sizes-body-default);
+  font-weight: var(--typography-font-weight-medium);
+}

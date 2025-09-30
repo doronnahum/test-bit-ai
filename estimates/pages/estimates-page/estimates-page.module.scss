@@ -1,0 +1,60 @@
+.estimatesPage {
+  box-sizing: border-box; // Ensure no overflow when padding/border are applied
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-large);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-default);
+  padding-bottom: var(--spacing-large);
+  border-bottom: var(--borders-default-width) var(--borders-default-style) var(--borders-default-color);
+}
+
+.content {
+  flex-grow: 1;
+}
+
+.loadingState,
+.errorState {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  color: var(--colors-text-secondary);
+  font-size: var(--typography-sizes-body-large);
+  font-family: var(--typography-font-family);
+}
+
+.errorState {
+  color: var(--colors-status-negative);
+  background-color: var(--colors-status-negative-subtle);
+  padding: var(--spacing-large);
+  border-radius: var(--borders-radius-medium);
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--spacing-default);
+  padding: var(--spacing-xl) var(--spacing-large);
+  background-color: var(--colors-surface-secondary);
+  border-radius: var(--borders-radius-large);
+  border: 1px dashed var(--borders-default-color);
+  margin-top: var(--spacing-large);
+
+  p {
+    color: var(--colors-text-secondary);
+    font-size: var(--typography-sizes-body-large);
+    font-family: var(--typography-font-family);
+    max-width: 450px;
+    margin: 0 0 var(--spacing-default) 0;
+  }
+}

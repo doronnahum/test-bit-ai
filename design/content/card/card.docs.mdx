@@ -1,0 +1,36 @@
+---
+description: A versatile card component for displaying various content types, with support for headers, footers, and interactive states.
+labels: ['card', 'ui', 'container']
+---
+
+## Basic Card
+
+The Card component can be used as a simple container for content. It supports different visual variants, such as 'default' and 'elevated'.
+
+```jsx
+<Card title="Basic Card">
+  <p>This is a basic card example.</p>
+</Card>
+```
+## Interactive Card with Image
+The `interactive` prop adds hover effects to the card, indicating that it's clickable or interactive. An optional image can be displayed at the top of the card.
+```jsx
+<Card
+  interactive
+  image="https://images.unsplash.com/photo-1584533776759-8100f5f21be9?ixid=M3w3MDc2NDF8MHwxfHNlYXJjaHwxfHxkaWdpdGFsJTIwY29uc3RydWN0aW9uJTIwcGxhbm5pbmd8ZW58MXwwfHxibHVlfDE3NTkxNjU5NDB8MA&ixlib=rb-4.1.0"
+  imageAlt="Digital construction planning"
+  title="Interactive Card"
+>
+  <p>This card is interactive and has an image.</p>
+</Card>
+```
+## Card with Header and Footer
+The Card component supports optional header and footer sections, allowing you to add additional context or actions to the card.
+```jsx
+<Card
+  header={<p>Card Header</p>}
+  title="Card with Header and Footer"
+  footer={<div style={{ textAlign: 'right' }}>Card Footer</div>}
+>
+  <p>This card has a header and a footer.</p>
+</Card>

@@ -1,0 +1,10 @@
+.adviceButton {
+  box-sizing: border-box; // Ensures padding and border don't cause overflow
+  gap: var(--spacing-small);
+  font-weight: var(--typography-font-weight-medium);
+}
+
+.icon {
+  // The AiAssistantIcon comes with a pulse animation, which is great for grabbing attention.
+  // No additional styling is needed here unless we want to override it.
+}

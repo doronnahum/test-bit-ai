@@ -1,0 +1,58 @@
+.themeToggler {
+  background-color: var(--colors-surface-secondary);
+  border: 1px solid var(--borders-default-color);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: var(--borders-radius-circle);
+  cursor: var(--interactions-cursor-pointer);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition:
+    background-color var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-in-out),
+    border-color var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-in-out);
+}
+
+.themeToggler:hover {
+  background-color: var(--colors-surface-primary);
+  border-color: var(--colors-primary);
+}
+
+.themeToggler:focus-visible {
+  outline: var(--borders-focus-width) var(--borders-focus-style) var(--borders-focus-color);
+  outline-offset: var(--borders-focus-offset);
+}
+
+.icon {
+  position: absolute;
+  color: var(--colors-text-default);
+  transition:
+    transform var(--interactions-transitions-duration-slow) var(--interactions-transitions-easing-spring),
+    opacity var(--interactions-transitions-duration-medium) var(--interactions-transitions-easing-ease-in-out);
+  width: 20px;
+  height: 20px;
+}
+
+.light .sunIcon {
+  transform: rotate(0deg) scale(1);
+  opacity: 1;
+}
+
+.light .moonIcon {
+  transform: rotate(90deg) scale(0);
+  opacity: 0;
+}
+
+.dark .sunIcon {
+  transform: rotate(-90deg) scale(0);
+  opacity: 0;
+}
+
+.dark .moonIcon {
+  transform: rotate(0deg) scale(1);
+  opacity: 1;
+}

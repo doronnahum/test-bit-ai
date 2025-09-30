@@ -1,0 +1,108 @@
+---
+description: A specification chat component that integrates an AI chatbot to assist with specification creation and editing.
+labels: ['chat', 'ai', 'specification']
+---
+
+The `SpecificationChat` component provides an interactive interface for users to communicate with an AI chatbot, facilitating the creation and editing of specifications. It allows users to ask questions about specific specification items or cost estimations.
+
+## Interactive Chat Example
+This example showcases the `SpecificationChat` component with a mock AI that responds to user queries.
+
+```jsx
+const mockAiResponses = {
+  default: "אני כאן כדי לעזור. על איזה חלק במפרט תרצה לשאול? למשל: ריצוף, מטבח, או שלד הבניין.",
+  "עלות ריצוף": "עלות הריצוף תלויה מאוד בסוג האריח. גרניט פורצלן סטנדרטי יכול לעלות 100-200 ₪ למטר, בעוד שיש טבעי יכול להגיע גם ל-800 ₪ למטר ומעלה. מהי רמת הגימור שחשבת עליה?",
+  "רמת גימור": "רמות הגימור משפיעות משמעותית על התקציב. למשל:\\n- **חסכוני**: 6,000–8,000 ₪/מ\"ר\\n- **סטנדרט**: 8,000–11,000 ₪/מ\"ר\\n- **איכותי**: 11,000–15,000 ₪/מ\"ר\\n- **פרימיום**: 15,000+ ₪/מ\"ר",
+};
+const getAiResponse = (userMessage) => {
+  if (userMessage.includes("עלות ריצוף")) {
+    return mockAiResponses["עלות ריצוף"];
+  }
+  if (userMessage.includes("רמת גימור")) {
+    return mockAiResponses["רמת גימור"];
+  }
+  return mockAiResponses.default;
+};
+const [messages, setMessages] = React.useState([
+    {
+      id: '1',
+      sender: 'ai',
+      text: 'שלום! אני יועץ הבנייה הדיגיטלי שלך. אני כאן כדי לעזור לך לבנות את המפרט המושלם ולקבל אומדן עלויות. במה אוכל לעזור היום?',
+    },
+  ]);
+  const [isLoading, setIsLoading] = React.useState(false);
+  const handleSendMessage = (text) => {
+    const userMessage = { id: Date.now().toString(), sender: 'user', text };
+    setMessages((prev) => [...prev, userMessage]);
+    setIsLoading(true);
+    setTimeout(() => {
+      const aiResponseText = getAiResponse(text);
+      const aiMessage = {
+        id: (Date.now() + 1).toString(),
+        sender: 'ai',
+        text: aiResponseText,
+      };
+      setMessages((prev) => [...prev, aiMessage]);
+      setIsLoading(false);
+    }, 1500);
+  };
+return (
+  <div style={{ padding: '32px', display: 'flex', justifyContent: 'center', backgroundColor: 'var(--colors-surface-secondary)' }}>
+    <SpecificationChat
+      messages={messages}
+      onSendMessage={handleSendMessage}
+      isLoading={isLoading}
+    />
+  </div>
+);
+```
+## Chat with Existing Conversation
+Demonstrates the `SpecificationChat` component populated with an initial set of messages.
+```jsx
+const initialMessages = [
+    { id: 'm1', sender: 'ai', text: 'שלום, אני רואה שהתחלתם לעבוד על המפרט. במה אוכל לסייע?' },
+    { id: 'm2', sender: 'user', text: 'היי, אני מתלבט לגבי סוג החלונות. מה ההבדל במחיר בין אלומיניום רגיל לבין פרופיל בלגי?' },
+    { id: 'm3', sender: 'ai', text: 'בהחלט. פרופיל בלגי נחשב יוקרתי יותר ויכול להיות יקר ב-40% עד 70% מאלומיניום סטנדרטי, תלוי ביצרן ובמורכבות. הוא מציע מראה דק ואלגנטי יותר. האם תרצה שאפרט על יתרונות וחסרונות נוספים?' },
+];
+const [messages, setMessages] = React.useState(initialMessages);
+const [isLoading, setIsLoading] = React.useState(false);
+const handleSendMessage = (text) => {
+  const userMessage = { id: Date.now().toString(), sender: 'user', text };
+  setMessages((prev) => [...prev, userMessage]);
+  setIsLoading(true);
+  setTimeout(() => {
+    const aiMessage = {
+      id: (Date.now() + 1).toString(),
+      sender: 'ai',
+      text: "כמובן. בנוסף למראה, פרופיל בלגי מציע בידוד תרמי ואקוסטי טוב יותר בדרך כלל, אך דורש תחזוקה מדוקדקת יותר למניעת חלודה אם הוא עשוי מברזל.",
+    };
+    setMessages((prev) => [...prev, aiMessage]);
+    setIsLoading(false);
+  }, 1200);
+};
+return (
+  <div style={{ padding: '32px', display: 'flex', justifyContent: 'center', backgroundColor: 'var(--colors-surface-secondary)' }}>
+    <SpecificationChat
+      messages={messages}
+      onSendMessage={handleSendMessage}
+      isLoading={isLoading}
+    />
+  </div>
+);
+```
+## Loading State Example
+This example demonstrates how to display a loading indicator while the AI is processing or generating a response.
+```jsx
+const loadingMessages = [
+    { id: 'l1', sender: 'user', text: 'תוכלי להשוות לי עלויות למטבח בין נגר פרטי לחברות מטבחים גדולות?' },
+];
+return (
+  <div style={{ padding: '32px', display: 'flex', justifyContent: 'center', backgroundColor: 'var(--colors-surface-secondary)' }}>
+    <SpecificationChat
+      messages={loadingMessages}
+      onSendMessage={() => {}}
+      isLoading={true}
+      inputPlaceholder="מחשב את תשובתי..."
+    />
+  </div>
+);

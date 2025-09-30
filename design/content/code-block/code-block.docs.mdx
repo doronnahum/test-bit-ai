@@ -1,0 +1,23 @@
+---
+description: A component for displaying code snippets with syntax highlighting and copy functionality.
+labels: ['code', 'ui', 'display']
+---
+
+The `CodeBlock` component is designed to display code snippets in a readable format, with optional syntax highlighting based on the specified language. It also provides a button to copy the code to the clipboard for easy use.
+
+## Basic Usage
+
+Displaying a simple JavaScript code block:
+
+```jsx
+<CodeBlock code="console.log('Hello, world!');" language="javascript" />
+```
+## Displaying JSON
+Showcasing a JSON object:
+```jsx
+<CodeBlock code='{ "message": "Hello, world!" }' language="json" />
+```
+## Copy Functionality
+Clicking the "Copy" button copies the code to the clipboard. The button text changes to "Copied!" temporarily to confirm the action.
+```jsx
+<CodeBlock code="function hello() { console.log('Hello, world!'); }" language="javascript" />

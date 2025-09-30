@@ -1,0 +1,45 @@
+---
+description: A component to display and manage a list of estimate items, allowing for adding, editing, and removing items.
+labels: ['estimate', 'items', 'management']
+---
+
+## Component Usage
+
+The `EstimateItems` component is used to display a list of estimate items, with functionality to add, edit, and remove items. It provides a structured view of the items, including their quantity, unit, finish level, and cost.
+
+## Basic Example
+
+This example demonstrates the basic usage of the `EstimateItems` component with a list of items.
+
+```jsx
+<EstimateItems
+  items={[
+    { id: '1', name: 'Item 1', description: 'Description 1', quantity: 1, unit: 'sqft', finishLevel: 'basic', cost: 100 },
+    { id: '2', name: 'Item 2', description: 'Description 2', quantity: 2, unit: 'sqft', finishLevel: 'standard', cost: 200 },
+  ]}
+  onAddItem={() => alert('Add Item')}
+  onEditItem={(id) => alert(`Edit Item ${id}`)}
+  onRemoveItem={(id) => alert(`Remove Item ${id}`)}
+/>
+```
+## Empty State
+This example shows how the `EstimateItems` component handles an empty list of items, displaying a message and an "Add Item" button.
+```jsx
+<EstimateItems
+  items={[]}
+  onAddItem={() => alert('Add Item')}
+  onEditItem={(id) => alert(`Edit Item ${id}`)}
+  onRemoveItem={(id) => alert(`Remove Item ${id}`)}
+/>
+```
+## Adding and Removing Items
+This example demonstrates how to add and remove items dynamically. In a real application, you would manage the `items` state using `useState` or a similar mechanism.
+```jsx
+<EstimateItems
+  items={[
+    { id: '1', name: 'Item 1', description: 'Description 1', quantity: 1, unit: 'sqft', finishLevel: 'basic', cost: 100 },
+  ]}
+  onAddItem={() => alert('Add Item')}
+  onEditItem={(id) => alert(`Edit Item ${id}`)}
+  onRemoveItem={(id) => alert(`Remove Item ${id}`)}
+/>

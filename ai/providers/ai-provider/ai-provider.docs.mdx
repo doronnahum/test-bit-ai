@@ -1,0 +1,113 @@
+---
+description: Defines the interface for implementing AI providers for the AI aspect, including methods for sending prompts and receiving responses.
+labels: ['ai', 'interface', 'provider']
+---
+
+## Usage
+
+The `AiProvider` class serves as an abstract base for creating concrete implementations for different AI services. It defines the basic structure for interacting with an AI model, including sending requests and receiving responses.
+
+```typescript
+import { AiProvider } from './ai-provider.js';
+import type { AiModelRequest } from './ai-model-request-type.js';
+import type { AiModelResponse } from './ai-model-response-type.js';
+
+class MyAiProvider extends AiProvider {
+  name = 'my-ai-provider';
+  async request(request: AiModelRequest): Promise<AiModelResponse> {
+    // Implement the logic to send the request to your AI service
+    // and return the response.
+    return { text: `Response to: ${request.prompt}` };
+  }
+}
+```
+
+## Example: Basic Request
+
+This example shows how to create a simple AI provider and send a request.
+
+```typescript
+import { AiProvider } from './ai-provider.js';
+import type { AiModelRequest } from './ai-model-request-type.js';
+import type { AiModelResponse } from './ai-model-response-type.js';
+
+class SimpleAiProvider extends AiProvider {
+  name = 'simple-ai-provider';
+  async request(request: AiModelRequest): Promise<AiModelResponse> {
+    const responseText = `AI response to: ${request.prompt} using model ${request.options.model || 'default'}`;
+    return { text: responseText };
+  }
+}
+
+const provider = new SimpleAiProvider();
+const request: AiModelRequest = { prompt: 'Hello, AI!', options: { model: 'GPT-3' } };
+provider.request(request).then(response => {
+  console.log(response.text);
+});
+```
+
+## Example: Using System Prompt
+
+This example demonstrates how to utilize the `systemPrompt` option to guide the AI's behavior.
+
+```typescript
+import { AiProvider } from './ai-provider.js';
+import type { AiModelRequest } from './ai-model-request-type.js';
+import type { AiModelResponse } from './ai-model-response-type.js';
+
+class SystemPromptAiProvider extends AiProvider {
+  name = 'system-prompt-ai-provider';
+  async request(request: AiModelRequest): Promise<AiModelResponse> {
+    const system = request.options.systemPrompt ? `System Prompt: ${request.options.systemPrompt}
+` : '';
+    const responseText = `${system}AI response to: ${request.prompt}`;
+    return { text: responseText };
+  }
+}
+
+const provider = new SystemPromptAiProvider();
+const request: AiModelRequest = {
+  prompt: 'Translate "hello" to Spanish.',
+  options: { systemPrompt: 'You are a helpful translator.' }
+};
+provider.request(request).then(response => {
+  console.log(response.text);
+});
+```
+
+## Example: Streaming Responses
+
+This example shows how to handle streaming responses from the AI model.
+
+```typescript
+import { AiProvider } from './ai-provider.js';
+import type { AiModelRequest } from './ai-model-request-type.js';
+import type { AiModelResponse } from './ai-model-response-type.js';
+
+class StreamingAiProvider extends AiProvider {
+  name = 'streaming-ai-provider';
+  async request(request: AiModelRequest): Promise<AiModelResponse> {
+    let fullText = '';
+    const stream = request.stream; // Use the stream callback from the request options if provided
+    
+    // Simulate streaming response
+    const chunks = ['This', ' is', ' a', ' streaming', ' response.'];
+    
+    for (const chunk of chunks) {
+      if (stream) {
+        stream(chunk);
+      }
+      fullText += chunk;
+      // Simulate asynchronous chunk delivery
+      await new Promise(resolve => setTimeout(resolve, 50)); 
+    }
+
+    return { text: fullText };
+  }
+}
+
+const provider = new StreamingAiProvider();
+const request: AiModelRequest = { prompt: 'Tell me a story.', options: {}, stream: (chunk) => console.log('Stream chunk:', chunk) };
+provider.request(request).then(response => {
+  console.log('Full response:', response.text);
+});

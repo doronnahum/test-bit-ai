@@ -1,0 +1,6 @@
+// bit-generated-eslint-config
+{
+  "extends": [
+    "./../../node_modules/.cache/.eslintrc.bit.41836cce3134f6a568c1419288c6182564b6dbf1.json"
+  ]
+}

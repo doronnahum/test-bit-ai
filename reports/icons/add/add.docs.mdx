@@ -1,0 +1,38 @@
+---
+description: Renders an Add (plus) icon.
+labels: ['icon', 'add', 'ui']
+---
+
+The `Add` component is a specialized version of the base Icon component, pre-configured with the SVG path for an add symbol. It's designed to be used for actions like adding new items or creating new entries.
+
+## Basic Add Icon
+
+This example shows the basic usage of the `Add` icon with its default size and styling.
+
+```jsx
+<Add />
+```
+## Sized Add Icons
+This example demonstrates how to customize the size of the `Add` icon using the `size` prop. You can specify sizes in pixels or using other CSS units like rem.
+```jsx
+<Add size={16} />
+<Add size={24} />
+<Add size={48} />
+<Add size="3rem" />
+```
+## Colored Add Icons
+This example shows how to change the fill color of the `Add` icon using the `fill` prop. This allows you to match the icon's color to your application's theme or to indicate different states.
+```jsx
+<Add fill="var(--colors-primary)" />
+<Add fill="var(--colors-status-positive)" />
+<Add fill="var(--colors-status-negative)" />
+<Add fill="var(--colors-status-info)" />
+```
+## Clickable Add Icon
+This example demonstrates how to make the `Add` icon clickable by adding an `onClick` handler.
+```jsx
+<Add
+  size={32}
+  onClick={() => alert('Add icon clicked!')}
+  fill="var(--colors-primary)"
+/>

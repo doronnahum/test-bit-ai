@@ -1,0 +1,30 @@
+---
+description: A component to display a user's avatar image or initials.
+labels: ['avatar', 'ui', 'image']
+---
+
+The `Avatar` component is used to represent a user with an image, initials, or a default icon. It's commonly used in profiles, contact lists, and chat applications.
+
+## Avatar with Image
+Displaying an avatar with an image from a URL. The `src` prop specifies the image source, and the `alt` prop provides alternative text for accessibility.
+
+```jsx
+<Avatar
+  src="https://images.unsplash.com/photo-1521119989659-a83eee488004?ixid=M3w3MDc2NDF8MHwxfHNlYXJjaHwxfHxwZXJzb24lMjBwb3J0cmFpdHxlbnwxfDF8fGJsdWV8MTc1OTE0MjE3MXww&ixlib=rb-4.1.0"
+  alt="Portrait of a man"
+/>
+```
+## Avatar with Initials
+Displaying an avatar with initials generated from a name. If no `src` is provided, the component extracts the first letter of the first and last names to create initials.
+```jsx
+<Avatar name="John Doe" />
+```
+## Avatar with Different Sizes
+The `Avatar` component supports different sizes, including `small`, `medium`, `large`, and `xl`. The size can be controlled using the `size` prop.
+```jsx
+<div>
+  <Avatar name="User" size="small" />
+  <Avatar name="User" size="medium" />
+  <Avatar name="User" size="large" />
+  <Avatar name="User" size="xl" />
+</div>

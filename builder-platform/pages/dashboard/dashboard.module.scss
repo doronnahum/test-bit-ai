@@ -1,0 +1,20 @@
+.dashboard {
+  padding: var(--spacing-xl);
+  background-color: var(--colors-surface-background);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.title {
+  font-size: var(--typography-sizes-heading-h2);
+  font-weight: var(--typography-font-weight-bold);
+  color: var(--colors-text-default);
+  margin-bottom: var(--spacing-xl);
+  text-align: center;
+}
+
+.panelsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--spacing-xl);
+}

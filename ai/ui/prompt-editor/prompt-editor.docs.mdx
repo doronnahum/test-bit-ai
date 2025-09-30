@@ -1,0 +1,40 @@
+---
+description: A component for composing and sending prompts to an AI model, with options to configure the AI provider.
+labels: ['prompt-editor', 'ai', 'editor', 'input']
+---
+
+The PromptEditor component provides a user interface for composing and sending prompts to AI models. It includes a text input area, a provider selection, and a send button, allowing users to easily interact with different AI services.
+
+## Basic Usage
+
+This example demonstrates the basic implementation of the PromptEditor with a send handler.
+
+```jsx
+const handleSend = (prompt, provider) => {
+  console.log('Prompt Sent:', { provider, prompt });
+};
+<PromptEditor onSendPrompt={handleSend} />
+```
+## Preconfigured Prompt
+You can pre-set the prompt and AI provider using the `initialPrompt` and `initialProvider` props.
+```jsx
+const handleSend = (prompt, provider) => {
+  console.log('Prompt Sent:', { provider, prompt });
+};
+<PromptEditor
+  onSendPrompt={handleSend}
+  initialPrompt="Estimate the cost for a 120sqm house with a 'Standard' finish level, including a basement."
+  initialProvider="openai"
+/>
+```
+## Disabled State
+The PromptEditor can be disabled using the `disabled` prop, which prevents user interaction and typically indicates a loading or processing state.
+```jsx
+const handleSend = (prompt, provider) => {
+  console.log('Prompt Sent:', { provider, prompt });
+};
+<PromptEditor
+  onSendPrompt={handleSend}
+  initialPrompt="This editor is disabled while a response is being generated."
+  disabled={true}
+/>

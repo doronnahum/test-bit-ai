@@ -1,0 +1,65 @@
+---
+description: A component that displays a short, informative message when a user hovers over an element.
+labels: ['tooltip', 'ui']
+---
+
+The `Tooltip` component provides contextual information for UI elements. It appears on hover and is fully customizable in terms of content and positioning.
+
+### Component usage
+
+```jsx live
+<Tooltip content="This is a simple tooltip.">
+  <span
+    style={{
+      padding: '8px 16px',
+      border: '1px dashed grey',
+      borderRadius: '4px',
+    }}
+  >
+    Hover Over Me
+  </span>
+</Tooltip>
+```
+### Positioning
+You can control the position of the tooltip using the `position` prop. It accepts `'top'`, `'bottom'`, `'left'`, or `'right'`. The default is `'top'`.
+```jsx live
+<div style={{ display: 'flex', gap: '20px', alignItems: 'center', padding: '40px' }}>
+  <Tooltip content="I'm on top" position="top">
+    <span style={{ border: '1px solid black', padding: '5px' }}>Top</span>
+  </Tooltip>
+  <Tooltip content="I'm on the bottom" position="bottom">
+    <span style={{ border: '1px solid black', padding: '5px' }}>Bottom</span>
+  </Tooltip>
+  <Tooltip content="I'm on the left" position="left">
+    <span style={{ border: '1px solid black', padding: '5px' }}>Left</span>
+  </Tooltip>
+  <Tooltip content="I'm on the right" position="right">
+    <span style={{ border: '1px solid black', padding: '5px' }}>Right</span>
+  </Tooltip>
+</div>
+```
+### With Rich Content
+The `content` prop can accept any `React.ReactNode`, allowing for more complex tooltips.
+```jsx live
+<Tooltip
+  content={
+    <div style={{ textAlign: 'left' }}>
+      <h4 style={{ margin: 0, color: 'lightblue' }}>Initial Planning</h4>
+      <p style={{ margin: '4px 0 0', fontSize: '12px' }}>
+        The goal is to reduce uncertainty and empower the private builder.
+      </p>
+    </div>
+  }
+  position="bottom"
+>
+  <span
+    style={{
+      padding: '8px 16px',
+      border: '1px dashed grey',
+      borderRadius: '4px',
+      background: 'lightyellow',
+    }}
+  >
+    Hover for Details
+  </span>
+</Tooltip>

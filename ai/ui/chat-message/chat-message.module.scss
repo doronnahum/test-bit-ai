@@ -1,0 +1,67 @@
+.chatMessage {
+  display: flex;
+  max-width: 85%;
+  align-items: flex-end;
+  gap: var(--spacing-small);
+  margin-bottom: var(--spacing-large);
+  animation: fadeIn 0.5s var(--interactions-transitions-easing-ease-out);
+  box-sizing: border-box; // Ensure padding and border are included in the element's total width and height
+}
+
+@media (max-width: 480px) {
+  .chatMessage {
+    max-width: 90%;
+    gap: 8px;
+  }
+}
+
+.user {
+  flex-direction: row-reverse;
+  margin-left: auto;
+}
+
+.assistant {
+  flex-direction: row;
+  margin-right: auto;
+}
+
+.messageBubble {
+  padding: var(--spacing-default) var(--spacing-large);
+  border-radius: var(--borders-radius-large);
+  box-shadow: var(--effects-shadows-small);
+  position: relative;
+  transition: transform var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-in-out),
+              box-shadow var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-in-out);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--effects-shadows-medium);
+  }
+}
+
+.assistant .messageBubble {
+  background: var(--colors-surface-primary);
+  color: var(--colors-text-default);
+  border-bottom-left-radius: var(--borders-radius-small);
+}
+
+.user .messageBubble {
+  background: var(--colors-primary);
+  color: var(--colors-text-inverse);
+  border-bottom-right-radius: var(--borders-radius-small);
+
+  :global(p) {
+    color: var(--colors-text-inverse) !important;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

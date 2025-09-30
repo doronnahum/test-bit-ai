@@ -1,0 +1,53 @@
+---
+description: A toggle component for switching between light and dark themes.
+labels: ['theme', 'toggle', 'ui']
+---
+
+The ThemeToggler component allows users to switch between light and dark themes, enhancing user experience and accessibility. It uses a smooth animation between sun and moon icons to visually represent the theme state.
+
+## Basic Usage
+
+The most basic usage of the `ThemeToggler` component involves wrapping it within a `DoronnahumTheme` to provide the necessary theme context.
+
+```jsx
+<DoronnahumTheme>
+  <ThemeToggler />
+</DoronnahumTheme>
+```
+## Interactive Example
+This example demonstrates the `ThemeToggler` within a container, changing the theme of the entire container when toggled.
+```jsx
+<DoronnahumTheme>
+  <div
+    style={{
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+      padding: 'var(--spacing-xl)',
+      backgroundColor: 'var(--colors-surface-background)',
+      transition:
+        'background-color var(--interactions-transitions-duration-fast)',
+    }}
+  >
+    <DemoContainer />
+  </div>
+</DoronnahumTheme>
+```
+## Dark Theme Example
+This example shows how to initialize the `ThemeToggler` in dark mode using the `initialTheme` prop on the `DoronnahumTheme`.
+```jsx
+<DoronnahumTheme initialTheme="dark">
+  <div
+    style={{
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+      padding: 'var(--spacing-xl)',
+      backgroundColor: 'var(--colors-surface-background)',
+      transition:
+        'background-color var(--interactions-transitions-duration-fast)',
+    }}
+  >
+    <DemoContainer />
+  </div>
+</DoronnahumTheme>

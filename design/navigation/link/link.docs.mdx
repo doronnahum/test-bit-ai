@@ -1,0 +1,46 @@
+---
+description: A versatile link component that supports both internal navigation via React Router and external URLs. It provides a consistent styling and behavior for all links across the application.
+labels: ['link', 'ui', 'navigation']
+---
+
+## Component usage
+
+Use the `Link` component for navigation within your application or to external websites. It automatically handles the correct HTML tag and attributes based on whether the link is internal or external.
+
+## Examples
+
+### Basic Links
+
+Demonstrates the basic usage of the `Link` component for internal and external navigation.
+
+```jsx
+<Link href="/home">Internal Link</Link>
+<Link href="https://www.example.com" external>
+  External Link
+</Link>
+```
+### Link in Paragraph
+Shows how to use the `Link` component within a paragraph of text, maintaining the flow and style of the surrounding content.
+```jsx
+<p>
+  Learn more about our products on the <Link href="/products">Products page</Link>.
+</p>
+```
+### Interactive Hooks Demo
+Illustrates how to use the `useLocation`, `useParams`, `useSearchQuery`, and `useNavigate` hooks provided by the `Link` component to create interactive navigation elements.
+```jsx
+const RouteInfo = () => {
+  const location = useLocation();
+  const params = useParams();
+  const query = useSearchQuery();
+  const navigate = useNavigate();
+  return (
+    <div>
+      <p>Current Path: {location.pathname}</p>
+      <p>Params: {JSON.stringify(params)}</p>
+      <p>Query: {query.toString()}</p>
+      <button onClick={() => navigate(-1)}>Go Back</button>
+    </div>
+  );
+};
+<RouteInfo />

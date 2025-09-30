@@ -1,0 +1,1 @@
+[{"name":"","description":"Renders an edit icon, suitable for action buttons.","args":[{"description":"The standard SVG props.","type":null,"name":"props"}],"returns":{},"access":"public","examples":[],"render":"","properties":[],"static":false,"filePath":"edit-icon.tsx"}]

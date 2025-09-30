@@ -1,0 +1,37 @@
+---
+description: A visually compelling Call-to-Action button component designed to grab user attention and encourage clicks.
+labels: ['button', 'cta', 'ui', 'interactive']
+---
+
+## Component Usage
+
+The `CtaButton` component is a customizable call-to-action button with a visually appealing design. It can be used as a standard button or as a link, and it supports a disabled state.
+
+### Basic CtaButton
+
+This example demonstrates a basic `CtaButton` with an onClick handler.
+
+```jsx
+<CtaButton onClick={() => alert('Button Clicked!')}>
+  התחל תכנון עכשיו
+</CtaButton>
+```
+
+### CtaButton as a Link
+
+This example shows how to use the `CtaButton` as a link by providing an `href` prop.
+
+```jsx
+<CtaButton href="/wizard">
+  קבל אומדן ראשוני
+</CtaButton>
+```
+
+### Disabled CtaButton
+
+This example demonstrates the disabled state of the `CtaButton`.
+
+```jsx
+<CtaButton disabled>
+  נדרש למלא פרטים נוספים
+</CtaButton>

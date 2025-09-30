@@ -1,0 +1,75 @@
+---
+description: A data entity for a report.
+labels: ['report', 'entity']
+---
+
+A component for a Report entity, supports serialization and de-serialization of Report objects and can be used from
+both backend and frontend.
+
+## Get started
+
+Install and use the component in your code:
+
+```ts
+import { Report } from './report.js';
+const report = Report.from({
+  id: '123',
+  name: 'Initial Specification Report',
+  type: 'SPECIFICATION',
+  createdAt: new Date().toISOString(),
+  updatedAt: new Date().toISOString(),
+  data: {
+    description: 'A detailed work specification report for the new project.',
+    specificationId: '456',
+    sections: [
+      { title: 'Foundation', content: 'Details about foundation work.' },
+      { title: 'Framing', content: 'Details about the structural frame.' },
+    ],
+  },
+});
+```
+
+## Mock data
+You can use report mock data for development and testing purposes using the `mockPlainReports` API.
+
+```ts
+import { mockPlainReports } from './report.mock.js';
+const reports = mockPlainReports;
+console.log(reports);
+```
+
+## Creating a Report Instance
+Example of creating a `Report` instance with associated data.
+
+```ts
+import { Report } from './report.js';
+const report = new Report(
+  '789',
+  'Cost Estimate Report',
+  'COST_ESTIMATE',
+  new Date().toISOString(),
+  new Date().toISOString(),
+  [{ title: 'Labor Costs', content: '$50,000' }],
+  'Detailed cost breakdown for project labor.'
+);
+console.log(report.toObject());
+```
+
+## Creating a Report from a Plain Object
+Example of creating a `Report` from a plain JavaScript object, useful when deserializing data.
+
+```ts
+import { Report } from './report.js';
+const plainReport = {
+  id: '101',
+  name: 'Explanatory Report',
+  type: 'EXPLANATORY',
+  createdAt: new Date().toISOString(),
+  updatedAt: new Date().toISOString(),
+  data: {
+    description: 'Report explaining the project assumptions.',
+    sections: [{ title: 'Assumptions', content: 'Market conditions.' }],
+  },
+};
+const report = Report.from(plainReport);
+console.log(report.toObject());

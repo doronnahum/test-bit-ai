@@ -1,0 +1,17 @@
+.aiAssistantIcon {
+  // The base Icon component handles most styling.
+  // A subtle pulsating glow can enhance the modern feel of an AI-related icon.
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+
+// Keyframes for the pulsating glow animation
+@keyframes pulse-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 1px var(--colors-primary-hover));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 4px var(--colors-primary));
+    transform: scale(1.05);
+  }
+}

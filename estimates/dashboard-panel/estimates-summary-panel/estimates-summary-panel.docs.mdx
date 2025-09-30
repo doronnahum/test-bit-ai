@@ -1,0 +1,41 @@
+---
+description: A dashboard panel component to display a summary of the estimates.
+labels: ['dashboard', 'panel', 'estimates']
+---
+
+## Usage
+
+The `EstimatesSummaryPanel` component provides a summary view of estimates, displaying key metrics and recent estimates.
+
+## Examples
+
+### With Data
+
+This example demonstrates the `EstimatesSummaryPanel` populated with mock data, showcasing total estimates, average cost, and a list of recent estimates.
+
+```jsx
+<div style={{ padding: '32px', maxWidth: '500px', backgroundColor: 'var(--colors-surface-background)' }}>
+  <EstimatesSummaryPanel mockEstimates={[
+    { id: '1', name: 'דירה לדוגמה A123', totalCost: 1200000, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), items: [] },
+    { id: '2', name: 'דירה לדוגמה B456', totalCost: 950000, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), items: [] },
+    { id: '3', name: 'דירה לדוגמה C789', totalCost: 1500000, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), items: [] },
+  ]} />
+</div>
+```
+
+### Empty State
+
+This example shows the `EstimatesSummaryPanel` in an empty state, which is displayed when there are no estimates available.
+
+```jsx
+<div style={{ padding: '32px', maxWidth: '500px', backgroundColor: 'var(--colors-surface-background)' }}>
+  <EstimatesSummaryPanel mockEstimates={[]} />
+</div>
+```
+
+### Loading State
+
+This example demonstrates the loading state of the `EstimatesSummaryPanel`, using the skeleton UI.
+
+```jsx
+<EstimatesSummaryPanel />

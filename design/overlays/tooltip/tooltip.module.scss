@@ -1,0 +1,114 @@
+.tooltipContainer {
+  position: relative;
+  display: inline-flex;
+  cursor: var(--interactions-cursor-pointer);
+  box-sizing: border-box;
+}
+
+.tooltipContent {
+  position: absolute;
+  visibility: hidden;
+  opacity: 0;
+  background-color: var(--colors-text-default);
+  color: var(--colors-text-inverse);
+  padding: var(--spacing-small) var(--spacing-default);
+  border-radius: var(--borders-radius-medium);
+  box-shadow: var(--effects-shadows-medium);
+  z-index: var(--interactions-z-index-tooltip);
+  font-size: var(--typography-sizes-body-small);
+  font-weight: var(--typography-font-weight-regular);
+  line-height: var(--typography-line-height-base);
+  transition: opacity var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-in-out),
+    transform var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-in-out);
+  white-space: normal;
+  text-align: center;
+  max-width: 280px;
+  min-width: 150px;
+  box-sizing: border-box;
+}
+
+.tooltipContainer:hover .tooltipContent {
+  visibility: visible;
+  opacity: 1;
+}
+
+// Arrow pseudo-element
+.tooltipContent::after {
+  content: '';
+  position: absolute;
+  border-width: 6px;
+  border-style: solid;
+}
+
+// Positioning
+.top {
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(var(--spacing-small));
+  margin-bottom: var(--spacing-small);
+}
+
+.tooltipContainer:hover .top {
+  transform: translateX(-50%) translateY(0);
+}
+
+.top::after {
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-color: var(--colors-text-default) transparent transparent transparent;
+}
+
+.bottom {
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(calc(-1 * var(--spacing-small)));
+  margin-top: var(--spacing-small);
+}
+
+.tooltipContainer:hover .bottom {
+  transform: translateX(-50%) translateY(0);
+}
+
+.bottom::after {
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-color: transparent transparent var(--colors-text-default) transparent;
+}
+
+.left {
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%) translateX(var(--spacing-small));
+  margin-right: var(--spacing-small);
+}
+
+.tooltipContainer:hover .left {
+  transform: translateY(-50%) translateX(0);
+}
+
+.left::after {
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-color: transparent transparent transparent var(--colors-text-default);
+}
+
+.right {
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%) translateX(calc(-1 * var(--spacing-small)));
+  margin-left: var(--spacing-small);
+}
+
+.tooltipContainer:hover .right {
+  transform: translateY(-50%) translateX(0);
+}
+
+.right::after {
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-color: transparent var(--colors-text-default) transparent transparent;
+}

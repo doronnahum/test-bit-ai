@@ -1,0 +1,45 @@
+---
+description: A semantic and visually consistent heading component that enhances content structure and readability.
+labels: ['heading', 'ui', 'typography']
+---
+
+The `Heading` component provides a way to structure content with semantic heading levels while allowing control over the visual appearance.
+
+## Component Usage
+
+Use the component to create headings with different levels of importance. The `level` prop determines the semantic level (H1-H6), while the `visualLevel` prop allows you to adjust the visual appearance independently.
+
+```js
+<Heading level={1}>Main Title</Heading>
+```
+
+## All Heading Levels
+This example demonstrates all six heading levels with their default visual styles.
+```js
+<Heading level={1}>Heading Level 1</Heading>
+<Heading level={2}>Heading Level 2</Heading>
+<Heading level={3}>Heading Level 3</Heading>
+<Heading level={4}>Heading Level 4</Heading>
+<Heading level={5}>Heading Level 5</Heading>
+<Heading level={6}>Heading Level 6</Heading>
+```
+
+## Mismatched Visual Levels
+This example showcases how to use the `visualLevel` prop to create a visual hierarchy that differs from the semantic structure. This can be useful for styling headings in a way that fits the overall design without sacrificing semantic correctness.
+```js
+<Heading level={1} visualLevel={3}>
+  H1 Heading, Visually like H3
+</Heading>
+<Heading level={4} visualLevel={2}>
+  H4 Heading, Visually like H2
+</Heading>
+```
+
+## Headings in Context
+This example demonstrates how headings can be used to create a clear and organized structure within a larger block of text.
+```js
+<Heading level={1}>Building Cost Estimate</Heading>
+<Heading level={2}>Cost Range by Finishing Level</Heading>
+<Heading level={3}>High Value for Money (Standard)</Heading>
+<Heading level={3}>Quality</Heading>
+<Heading level={2}>Chat Experience</Heading>

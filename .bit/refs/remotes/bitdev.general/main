@@ -1,0 +1,9 @@
+[
+  {
+    "id": {
+      "scope": "bitdev.general",
+      "name": "envs/bit-env"
+    },
+    "head": "58a32b950354f31a21b9e773a68333a55554b024"
+  }
+]

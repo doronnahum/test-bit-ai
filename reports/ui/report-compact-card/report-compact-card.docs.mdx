@@ -1,0 +1,92 @@
+---
+description: A compact report card component optimized for panels, emphasizing clear visual hierarchy.
+labels: ['card', 'report', 'ui']
+---
+
+A compact report card component optimized for panels and dashboards.
+It displays a report's title and a truncated description, with the entire
+card acting as a link to the report's detail page.
+
+## Basic Usage
+This example shows a basic report card with a title and description.
+
+```jsx
+<div style={{ width: '300px' }}>
+  <ReportCompactCard
+    report={{
+      toObject: () => ({
+        id: 'report-1',
+        name: 'אומדן ראשוני',
+        data: { description: 'אומדן ראשוני עבור הפרויקט' },
+      }),
+    }}
+  />
+</div>
+```
+## Report Card with Long Description
+This example demonstrates how the component handles longer descriptions by truncating the text.
+```jsx
+<div style={{ width: '300px', height: '150px' }}>
+  <ReportCompactCard
+    report={{
+      toObject: () => ({
+        id: 'report-2',
+        name: 'דוח הסברים מפורט ללקוח',
+        data: {
+          description:
+            'דוח זה מפרט את כל ההנחות, השיקולים וההחלטות שהתקבלו במהלך תהליך התכנון הראשוני. הוא נועד לספק שקיפות מלאה ולהבטיח הבנה משותפת של כל פרטי הפרויקט לפני היציאה לביצוע.',
+        },
+      }),
+    }}
+  />
+</div>
+```
+## Panel of Report Cards
+This example showcases multiple report cards in a panel layout, demonstrating responsiveness.
+```jsx
+<div
+  style={{
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))',
+    gap: 'var(--spacing-large)',
+    padding: 'var(--spacing-large)',
+    height: '200px',
+    backgroundColor: 'var(--colors-surface-secondary)',
+  }}
+>
+  <ReportCompactCard
+    report={{
+      toObject: () => ({
+        id: 'report-1',
+        name: 'אומדן עלויות רבעון 2',
+        data: {
+          description:
+            'אומדן עלויות מקיף המבוסס על רמת גימור סטנדרטית, מעודכן לרבעון השני של השנה.',
+        },
+      }),
+    }}
+  />
+  <ReportCompactCard
+    report={{
+      toObject: () => ({
+        id: 'report-2',
+        name: 'דוח הסברים מפורט ללקוח',
+        data: {
+          description:
+            'דוח זה מפרט את כל ההנחות, השיקולים וההחלטות שהתקבלו במהלך תהליך התכנון הראשוני. הוא נועד לספק שקיפות מלאה ולהבטיח הבנה משותפת של כל פרטי הפרויקט לפני היציאה לביצוע.',
+        },
+      }),
+    }}
+  />
+  <ReportCompactCard
+    report={{
+      toObject: () => ({
+        id: 'report-3',
+        name: 'מפרט עבודה - שלד',
+        data: {
+          description: undefined,
+        },
+      }),
+    }}
+  />
+</div>

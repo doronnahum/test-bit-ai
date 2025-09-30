@@ -1,0 +1,30 @@
+---
+description: A component to display the specification items in a tab format, allowing adding, editing, and removing items.
+labels: ['specification', 'items', 'form', 'management']
+---
+
+## Interactive Specification Manager
+
+This example demonstrates the `SpecificationItems` component in an interactive mode, allowing users to manage specification items. It includes adding, editing, and removing items from the list.
+
+```jsx
+<SpecificationItems
+  style={{
+    border: '1px solid var(--borders-default-color)',
+    height: '600px',
+  }}
+/>
+```
+## Empty State Example
+This example shows the `SpecificationItems` component in an empty state, typically displayed when there are no specification items available. It prompts the user to add the first item to the specification.
+```jsx
+<SpecificationItems
+  style={{
+    border: '1px solid var(--borders-default-color)',
+  }}
+/>
+```
+## Adding a New Item
+Clicking the "Add Item" button will show a form where you can input the details for a new specification item. This form includes fields for item name, description, and quantity.
+```jsx
+<SpecificationItems />

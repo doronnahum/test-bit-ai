@@ -1,0 +1,27 @@
+.spinner {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--borders-radius-circle);
+  border: 5px solid var(--colors-surface-secondary);
+  border-top-color: var(--colors-primary);
+  animation: spin 1s var(--interactions-transitions-easing-ease-in-out) infinite;
+  box-sizing: border-box;
+}
+
+.visuallyHidden {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+  white-space: nowrap;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

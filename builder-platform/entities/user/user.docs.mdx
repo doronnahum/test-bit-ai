@@ -1,0 +1,50 @@
+---
+description: A User entity containing information about a user.
+labels: ['user', 'entity']
+---
+
+A component for a User entity, supports serialization and de-serialization of User objects and can be used from
+both backend and frontend.
+
+## Get started
+
+Install and use the component in your code:
+
+```ts
+import { User } from './user.js';
+const user = User.from({
+  userId: '123',
+  email: 'test@example.com',
+  username: 'samdoe'
+});
+```
+## Mock data
+You can use user mock data for development and testing purposes using the `mockUser` API.
+```ts
+import { mockUser } from './user.mock.js';
+const user = mockUser();
+console.log(user);
+```
+## User with Roles
+This example shows how to create a user with specific roles.
+```ts
+import { User } from './user.js';
+const user = User.from({
+  userId: '456',
+  email: 'admin@example.com',
+  username: 'adminUser',
+  roles: ['admin', 'editor']
+});
+console.log(user.roles);
+```
+## User with Image URL
+This example demonstrates creating a user with an image URL.
+```ts
+import { User } from './user.js';
+const user = User.from({
+  userId: '789',
+  email: 'image@example.com',
+  username: 'imageUser',
+  imageUrl: 'https://example.com/image.jpg'
+});
+console.log(user.imageUrl);

@@ -1,0 +1,55 @@
+---
+description: Renders a standard "add" (plus) icon.
+labels: ['icon', 'add', 'ui']
+---
+
+# Add Icon
+
+The `AddIcon` component renders a standard "add" (plus) icon, typically used to indicate actions like creating new items or adding to a list. It leverages a base `Icon` component for consistent styling and behavior, allowing for customization of size, color, and other SVG attributes.
+
+## Basic Add Icon
+
+Displays the default add icon with a size of 24px.
+
+```jsx
+<AddIcon />
+```
+
+## Sized Add Icons
+
+Demonstrates the `AddIcon` component with different sizes, using both numeric pixel values and CSS `rem` units.
+
+```jsx
+<AddIcon size={16} />
+<AddIcon size={24} />
+<AddIcon size={32} />
+<AddIcon size="3rem" />
+```
+
+## Colored Add Icons
+
+Shows how to use the `fill` prop to change the color of the `AddIcon` component using CSS variables.
+
+```jsx
+<AddIcon fill="var(--colors-primary)" />
+<AddIcon fill="var(--colors-status-positive)" />
+<AddIcon fill="var(--colors-status-info)" />
+<AddIcon fill="var(--colors-secondary)" />
+```
+
+## Clickable Add Icon
+
+Illustrates the usage of the `onClick` event to trigger an action when the icon is clicked.
+
+```jsx
+const handleClick = () => {
+  if (typeof window !== 'undefined') {
+    // eslint-disable-next-line no-alert
+    window.alert('Icon clicked!');
+  }
+};
+<AddIcon
+  size={32}
+  onClick={handleClick}
+  fill="var(--colors-primary)"
+/>

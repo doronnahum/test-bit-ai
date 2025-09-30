@@ -1,0 +1,1 @@
+[{"name":"","description":"Defines the possible roles for a message sender in the conversation.\n'user' represents a message from the end-user.\n'assistant' represents a message from the AI.","args":[],"returns":{},"access":"public","examples":[],"render":"","properties":[],"static":false,"filePath":"message-role-type.ts"}]

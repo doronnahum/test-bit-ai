@@ -1,0 +1,28 @@
+---
+description: A page component that displays a list of generated reports with actions to create new reports and navigate to report details.
+labels: ['reports', 'page', 'ui']
+---
+
+The `ReportsPage` component provides a user interface for managing and reviewing project reports, including cost estimates, specifications, and explanatory documents. It allows users to view existing reports and initiate the creation of new ones.
+
+## Usage
+
+The `ReportsPage` component is used to display a list of reports and provide actions related to report management.
+
+```jsx
+<ReportsPage />
+```
+## Displaying a List of Reports
+The `ReportsPage` component fetches and renders a list of reports using the `ReportList` component. This example demonstrates how the page displays existing reports.
+```jsx
+<ReportsPage />
+```
+## Creating a New Report
+The component includes a "Create New Report" button, which navigates the user to the report creation page. This action allows users to start the process of generating a new report.
+```jsx
+<ReportsPage />
+```
+## Handling Empty State
+When there are no reports available, the `ReportsPage` can display an empty state message or a call to action to create a new report. This provides a user-friendly experience even when no data is present.
+```jsx
+<ReportsPage hookOptions={{ mockData: [] }} />

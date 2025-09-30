@@ -1,0 +1,1 @@
+[{"name":"","description":"Context to determine if the component is running in a mock environment.\nConsumers can use this context to provide mock data or behavior.","args":[],"returns":{},"access":"public","examples":[],"render":"","properties":[],"static":false,"filePath":"mock-provider-context.tsx"}]

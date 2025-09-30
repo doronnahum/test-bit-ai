@@ -1,0 +1,52 @@
+---
+description: A component to wrap routes that require authentication and, optionally, specific user roles.
+labels: ['route', 'authentication', 'authorization']
+---
+
+The `ProtectedRoute` component is used to protect specific routes in your application, ensuring that only authenticated users with the necessary roles can access them. It leverages the `useAuth` hook to determine the user's authentication status and role.
+
+## Usage
+
+Wrap your route with `<ProtectedRoute>` and specify the `redirectTo` prop to redirect users who are not authenticated.
+
+```jsx
+<ProtectedRoute redirectTo="/login">
+  <Dashboard />
+</ProtectedRoute>
+```
+## Example: Basic Authentication
+This example demonstrates how to use `ProtectedRoute` to protect a dashboard page, redirecting unauthenticated users to the login page.
+```jsx
+<Routes>
+  <Route path="/login" element={<Login />} />
+  <Route
+    path="/dashboard"
+    element={
+      <ProtectedRoute redirectTo="/login">
+        <Dashboard />
+      </ProtectedRoute>
+    }
+  />
+</Routes>
+```
+## Example: Role-Based Authorization
+This example shows how to use `ProtectedRoute` with `allowedRoles` to restrict access to an admin panel to users with the "admin" role.
+```jsx
+<Routes>
+  <Route path="/login" element={<Login />} />
+  <Route
+    path="/admin"
+    element={
+      <ProtectedRoute redirectTo="/login" allowedRoles={['admin']}>
+        <AdminPanel />
+      </ProtectedRoute>
+    }
+  />
+</Routes>
+```
+## Example: Loading State
+While the authentication status is being determined, `ProtectedRoute` displays a loading indicator.
+```jsx
+<ProtectedRoute redirectTo="/login">
+  <Dashboard />
+</ProtectedRoute>

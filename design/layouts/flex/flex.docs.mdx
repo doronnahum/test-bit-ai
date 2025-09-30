@@ -1,0 +1,78 @@
+---
+description: A flexbox layout component for arranging elements in rows and columns.
+labels: ['layout', 'flex', 'ui']
+---
+
+The `Flex` component provides a flexible way to align and distribute space among items in a container, using flexbox layout. It supports responsive designs and RTL layouts.
+
+## Basic Row Layout
+
+Arranges items in a horizontal row with a specified gap between them.
+
+```
+<DoronnahumTheme>
+  <Flex gap="var(--spacing-large)" style={{ padding: 'var(--spacing-large)' }}>
+    <Box>Item 1</Box>
+    <Box>Item 2</Box>
+    <Box>Item 3</Box>
+  </Flex>
+</DoronnahumTheme>
+```
+## Column Layout with Alignment
+Demonstrates a column layout with items aligned to the center and one item aligned to the start.
+```
+<DoronnahumTheme>
+  <Flex
+    flexDirection="column"
+    gap="var(--spacing-large)"
+    alignItems="center"
+    style={{
+      padding: 'var(--spacing-large)',
+      backgroundColor: 'var(--colors-surface-background)',
+      width: 'fit-content',
+      borderRadius: 'var(--borders-radius-large)',
+    }}
+  >
+    <Box>Item 1</Box>
+    <Box style={{ alignSelf: 'flex-start' }}>Item 2 (self-aligned start)</Box>
+    <Box>Item 3</Box>
+  </Flex>
+</DoronnahumTheme>
+```
+## Justification Options
+Showcases different `justifyContent` options to control the alignment of items along the main axis.
+```
+<DoronnahumTheme>
+  <Flex
+    flexDirection="column"
+    gap="var(--spacing-xl)"
+    style={{ padding: 'var(--spacing-large)' }}
+  >
+    {justifications.map((justify) => (
+      <div key={justify}>
+        <p
+          style={{
+            fontFamily: 'var(--typography-font-family)',
+            margin: '0 0 var(--spacing-small) 0',
+            color: 'var(--colors-text-secondary)',
+            fontSize: 'var(--typography-sizes-caption-default)',
+          }}
+        >
+            {`justifyContent: '${justify}'`}
+        </p>
+        <Flex
+          justifyContent={justify}
+          style={{
+            padding: 'var(--spacing-default)',
+            border: '1px dashed var(--borders-default-color)',
+            borderRadius: 'var(--borders-radius-medium)',
+          }}
+        >
+          <Box style={{ padding: 'var(--spacing-default)' }}>A</Box>
+          <Box style={{ padding: 'var(--spacing-default)' }}>B</Box>
+          <Box style={{ padding: 'var(--spacing-default)' }}>C</Box>
+        </Flex>
+      </div>
+    ))}
+  </Flex>
+</DoronnahumTheme>

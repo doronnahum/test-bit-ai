@@ -1,0 +1,63 @@
+.codeBlock {
+  position: relative;
+  background-color: var(--colors-surface-secondary);
+  border: var(--borders-default-width) solid var(--borders-default-color);
+  border-radius: var(--borders-radius-large);
+  box-shadow: var(--effects-shadows-raised);
+  overflow: hidden;
+  font-family: monospace, monospace;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-small) var(--spacing-large);
+  background-color: var(--colors-surface-primary);
+  border-bottom: var(--borders-default-width) solid var(--borders-default-color);
+  min-height: 48px;
+  box-sizing: border-box;
+}
+
+.language {
+  font-size: var(--typography-sizes-body-small);
+  font-weight: var(--typography-font-weight-medium);
+  color: var(--colors-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: var(--typography-letter-spacing-wide);
+}
+
+.copyButton {
+  padding: 4px 12px;
+  font-size: var(--typography-sizes-caption-default);
+  font-weight: var(--typography-font-weight-medium);
+  margin: 0;
+}
+
+.pre {
+  margin: 0;
+  padding: var(--spacing-large);
+  overflow-x: auto;
+  background-color: var(--colors-surface-secondary);
+
+  &::-webkit-scrollbar {
+    height: 8px;
+    background-color: var(--colors-surface-primary);
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--colors-primary-active);
+    border-radius: var(--borders-radius-large);
+    border: 2px solid var(--colors-surface-primary);
+  }
+}
+
+.code {
+  font-family: inherit;
+  font-size: var(--typography-sizes-body-default);
+  line-height: var(--typography-line-height-heading);
+  color: var(--colors-text-default);
+  white-space: pre;
+}

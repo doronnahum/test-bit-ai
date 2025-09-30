@@ -1,0 +1,27 @@
+---
+description: Renders a list bullet icon.
+labels: ['icon', 'list', 'bullet']
+---
+
+The `ListBulletIcon` component renders a bullet list icon. It can be customized with different sizes and colors.
+
+## Default Icon
+
+The default `ListBulletIcon` renders a standard bullet list icon with a default size of 24px.
+
+```jsx
+<ListBulletIcon />
+```
+## Sized Icons
+You can specify the size of the icon using the `size` prop. This allows you to render the icon at different sizes to fit your layout.
+```jsx
+<ListBulletIcon size={16} />
+<ListBulletIcon size={32} />
+<ListBulletIcon size={48} />
+```
+## Colored Icons
+The `ListBulletIcon` can be colored using the `fill` prop. This allows you to match the icon color to your theme or highlight specific list items.
+```jsx
+<ListBulletIcon fill="var(--colors-primary)" />
+<ListBulletIcon fill="var(--colors-status-positive)" />
+<ListBulletIcon fill="var(--colors-status-negative)" />

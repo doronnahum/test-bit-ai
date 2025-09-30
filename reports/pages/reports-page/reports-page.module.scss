@@ -1,0 +1,38 @@
+.reportsPage {
+  width: 100%;
+  box-sizing: border-box; // Ensures padding and border don't cause overflow
+}
+
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-default);
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-large);
+  border-bottom: var(--borders-default-width) var(--borders-default-style) var(--borders-default-color);
+  background: linear-gradient(to top, rgba(255, 255, 255, 0) 0%, var(--colors-surface-background) 100%);
+}
+
+.actionsContainer {
+  // This container is for potential future actions
+}
+
+.mainContent {
+  // ReportList handles its own padding
+}
+
+@media (max-width: 768px) {
+  .pageHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-large);
+  }
+
+  .actionsContainer {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+  }
+}

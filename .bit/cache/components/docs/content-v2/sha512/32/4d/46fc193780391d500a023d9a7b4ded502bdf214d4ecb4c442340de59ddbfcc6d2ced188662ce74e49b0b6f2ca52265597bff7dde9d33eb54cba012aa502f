@@ -1,0 +1,1 @@
+[{"name":"","description":"Defines the possible finish levels for an estimate item.\nThese levels correspond to different tiers of quality and cost.","args":[],"returns":{},"access":"public","examples":[],"render":"","properties":[],"static":false,"filePath":"finish-level-type.ts"}]

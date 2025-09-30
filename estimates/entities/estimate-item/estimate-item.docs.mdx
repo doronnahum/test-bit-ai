@@ -1,0 +1,56 @@
+---
+description: 'A component for an EstimateItem entity, representing a specific item within an estimate, including details like quantity, finish level, and cost.'
+labels: ['estimate', 'entity']
+---
+
+An EstimateItem component represents a specific item within an estimate, with details such as quantity, finish level, and calculated cost.
+
+## Get started
+
+Install and use the component in your code:
+
+```ts
+import { EstimateItem } from './estimate-item.js';
+const estimateItem = EstimateItem.from({
+  id: '123',
+  specificationItemId: '456',
+  name: 'Example Item',
+  description: 'A basic example item',
+  quantity: 1,
+  unit: 'pcs',
+  finishLevel: 'standard',
+  costRange: { min: 100, max: 200 },
+  cost: 150,
+});
+console.log(estimateItem.toObject());
+```
+
+## Creating an EstimateItem
+
+This example demonstrates how to create an `EstimateItem` using the `EstimateItem.from()` method.
+
+```ts
+import { EstimateItem } from './estimate-item.js';
+const plainItem = {
+  id: '789',
+  specificationItemId: '101',
+  name: 'Another Item',
+  description: 'Another example item for demonstration',
+  quantity: 5,
+  unit: 'sqm',
+  finishLevel: 'quality',
+  costRange: { min: 50, max: 75 },
+  cost: 300,
+};
+const estimateItem = EstimateItem.from(plainItem);
+console.log(estimateItem.name);
+```
+
+## Mock data
+
+You can use mock data for development and testing purposes using the `mockEstimateItems` API.
+
+```ts
+import { mockEstimateItems } from './estimate-item.mock.js';
+const estimateItems = mockEstimateItems();
+console.log(estimateItems);

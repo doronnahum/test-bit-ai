@@ -1,0 +1,66 @@
+---
+description: A data entity for a specification item, including properties such as name, description, quantity, unit, cost range, and finish level.
+labels: ['specification', 'entity']
+---
+
+## Get started
+
+The `SpecificationItem` entity represents a single item in a specification, detailing its properties and costs. It includes properties such as `name`, `description`, `quantity`, `costRanges`, and more.
+
+## Creating a Specification Item
+
+You can create a `SpecificationItem` from a plain JavaScript object using the `SpecificationItem.from()` method. This is useful when de-serializing data from an API or other data source.
+
+```ts
+import { SpecificationItem } from './specification-item.js';
+const plainItem = {
+  id: '123',
+  name: 'Sample Item',
+  description: 'A sample item for testing',
+  quantity: 10,
+  costRanges: [{ finishLevel: 'standard', minCost: 100, maxCost: 200 }],
+  createdAt: new Date().toISOString(),
+  updatedAt: new Date().toISOString(),
+};
+const item = SpecificationItem.from(plainItem);
+console.log(item);
+```
+
+## Serializing a Specification Item
+
+To serialize a `SpecificationItem` instance into a plain JavaScript object, you can use the `toObject()` method. This is useful when preparing data to be sent to an API or stored in a database.
+
+```ts
+import { SpecificationItem } from './specification-item.js';
+import { CostRange } from './cost-range.js';
+const now = new Date();
+const item = new SpecificationItem(
+  '123',
+  'Sample Item',
+  'A sample item for testing',
+  10,
+  [new CostRange('standard', 100, 200)],
+  now,
+  now
+);
+const plainItem = item.toObject();
+console.log(plainItem);
+```
+
+## Working with Cost Ranges
+
+The `costRanges` property of a `SpecificationItem` is an array of `CostRange` objects. Each `CostRange` represents the cost range for a specific finish level.
+
+```ts
+import { SpecificationItem } from './specification-item.js';
+const plainItem = {
+  id: '123',
+  name: 'Sample Item',
+  description: 'A sample item for testing',
+  quantity: 10,
+  costRanges: [{ finishLevel: 'economical', minCost: 50, maxCost: 100 }],
+  createdAt: new Date().toISOString(),
+  updatedAt: new Date().toISOString(),
+};
+const item = SpecificationItem.from(plainItem);
+console.log(item.costRanges[0].finishLevel);

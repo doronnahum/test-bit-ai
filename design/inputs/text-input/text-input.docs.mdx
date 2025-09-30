@@ -1,0 +1,34 @@
+---
+description: A modern and customizable text input component.
+labels: ['text-input', 'form', 'ui']
+---
+
+The Text Input component allows users to enter and edit text. It supports various types of input, placeholders, and custom styling.
+
+## Basic Text Input
+
+This example shows a basic text input with a placeholder.
+
+```jsx
+<TextInput
+  placeholder="Enter text here"
+  value=""
+  onChange={(e) => {}}
+/>
+```
+## Pre-filled Text Input
+This example demonstrates a text input that comes pre-filled with a value.
+```jsx
+<TextInput
+  value="Initial value"
+  onChange={(e) => {}}
+/>
+```
+## Number Input
+This example showcases a number input with a default value.  The `type` prop is set to `"number"`.
+```jsx
+<TextInput
+  type="number"
+  value="123"
+  onChange={(e) => {}}
+/>

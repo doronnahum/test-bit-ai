@@ -1,0 +1,105 @@
+.userBar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-default);
+}
+
+.loggedOutState {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-default);
+}
+
+.loginLink {
+  font-weight: var(--typography-font-weight-medium);
+}
+
+.loggedInState {
+  position: relative;
+}
+
+.avatarTrigger {
+  cursor: var(--interactions-cursor-pointer);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-small);
+  color: var(--colors-text-secondary);
+  transition: color var(--interactions-transitions-duration-fast);
+}
+
+.avatarTrigger:hover {
+  color: var(--colors-text-default);
+}
+
+.dropdownContent {
+  display: flex;
+  flex-direction: column;
+  width: 250px;
+}
+
+.userInfo {
+  padding: var(--spacing-default);
+  border-bottom: 1px solid var(--borders-default-color);
+  margin-bottom: var(--spacing-small);
+}
+
+.username {
+  font-weight: var(--typography-font-weight-bold);
+  font-size: var(--typography-sizes-body-large);
+  color: var(--colors-text-default);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;
+}
+
+.email {
+  font-size: var(--typography-sizes-body-small);
+  color: var(--colors-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menuList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--spacing-small);
+}
+
+.menuItem > a {
+  display: block;
+  padding: var(--spacing-small) var(--spacing-default);
+  border-radius: var(--borders-radius-medium);
+  color: var(--colors-text-default);
+  text-decoration: none;
+  transition: background-color var(--interactions-transitions-duration-fast),
+    color var(--interactions-transitions-duration-fast);
+}
+
+.menuItem > a:hover {
+  background-color: var(--colors-surface-secondary);
+}
+
+.logoutButtonWrapper {
+  margin-top: var(--spacing-small);
+  padding: var(--spacing-default);
+  border-top: 1px solid var(--borders-default-color);
+}
+
+.logoutButton {
+  width: 100%;
+}
+
+@media (max-width: 480px) {
+  .loggedOutState {
+    /* Hides the "Login" link on mobile, keeping the primary "Get started" button. */
+    .loginLink {
+      display: none;
+    }
+  }
+}

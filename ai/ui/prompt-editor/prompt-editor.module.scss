@@ -1,0 +1,103 @@
+.promptEditor {
+  background-color: var(--colors-surface-primary);
+  border-radius: var(--borders-radius-large);
+  padding: var(--spacing-default);
+  box-shadow: var(--effects-shadows-medium);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-default);
+  transition: box-shadow var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-in-out);
+  box-sizing: border-box;
+
+  &:focus-within {
+    box-shadow: var(--effects-shadows-raised);
+    border-color: var(--borders-focus-color);
+  }
+}
+
+.configBar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-default);
+  padding: 0 var(--spacing-small);
+}
+
+.configLabel {
+  font-size: var(--typography-sizes-body-small);
+  font-weight: var(--typography-font-weight-medium);
+  color: var(--colors-text-secondary);
+  white-space: nowrap;
+}
+
+.providerSelector {
+  display: flex;
+  gap: var(--spacing-small);
+  background-color: var(--colors-surface-background);
+  border-radius: var(--borders-radius-medium);
+  padding: 4px;
+}
+
+.providerButton {
+  font-family: var(--typography-font-family);
+  font-size: var(--typography-sizes-body-small);
+  font-weight: var(--typography-font-weight-medium);
+  padding: var(--spacing-small) var(--spacing-default);
+  border-radius: var(--borders-radius-small);
+  border: none;
+  background-color: transparent;
+  color: var(--colors-text-secondary);
+  cursor: var(--interactions-cursor-pointer);
+  transition: all var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-in-out);
+
+  &.active {
+    background-color: var(--colors-surface-primary);
+    color: var(--colors-text-default);
+    box-shadow: var(--effects-shadows-xs);
+  }
+
+  &:not(.active):hover {
+    color: var(--colors-text-default);
+  }
+
+  &:disabled {
+    cursor: var(--interactions-cursor-disabled);
+    opacity: var(--effects-opacity-disabled);
+  }
+}
+
+.inputWrapper {
+  display: flex;
+  gap: var(--spacing-default);
+  align-items: center;
+}
+
+.textInput {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.sendButton {
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .promptEditor {
+    padding: var(--spacing-small);
+  }
+
+  .configBar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-small);
+  }
+
+  .inputWrapper {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacing-small);
+  }
+
+  .sendButton {
+    width: 100%;
+  }
+}

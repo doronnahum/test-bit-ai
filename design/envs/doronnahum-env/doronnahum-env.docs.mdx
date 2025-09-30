@@ -1,0 +1,52 @@
+---
+description: A development environment for building React components with theming and RTL support.
+labels: ['env', 'react', 'theme', 'rtl', 'dev']
+---
+
+This development environment provides a pre-configured setup for building React components,
+with built-in support for theming and right-to-left (RTL) text direction.
+
+## Features
+
+- **Theming**: Uses `@doronnahum/design.doronnahum-theme` to provide a consistent look and feel.
+- **RTL Support**: Configured for right-to-left text direction, ensuring proper display of components in RTL languages.
+- **Development Tooling**: Includes configurations for TypeScript, ESLint, Prettier, and Vitest.
+
+## Usage
+
+To use this environment, you need to have Bit installed and configured.
+
+### Applying the Theme
+The environment automatically applies the Doronnahum theme to your components during development and preview.
+
+```jsx
+function MyComponent({ text }) {
+  return (
+    <div>
+      {text}
+    </div>
+  );
+}
+```
+### Testing RTL Support
+Components rendered within this environment are automatically configured for RTL layout.
+```jsx
+function MyRTLComponent({ text }) {
+  return (
+    <div>
+      {text}
+    </div>
+  );
+}
+```
+### Configuring the Theme
+The theme can be configured with `initialDirection` set to `rtl` using the `DoronnahumTheme` component.
+This sets the default text direction for all components rendered within the theme provider.
+```jsx
+function App({ children }) {
+  return (
+    <DoronnahumTheme initialDirection="rtl">
+      {children}
+    </DoronnahumTheme>
+  );
+}

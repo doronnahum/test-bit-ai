@@ -1,0 +1,68 @@
+---
+description: A dashboard panel to display recent reports.
+labels: ['dashboard', 'panel', 'reports']
+---
+
+The `ReportsDashboardPanel` component displays a list of recent reports with links to view the report details.
+It uses the `useReports` hook to fetch the reports data.
+
+## Usage
+
+Here's a basic example of how to use the `ReportsDashboardPanel` component:
+
+```jsx
+<ReportsDashboardPanel />
+```
+## Displaying Recent Reports
+This example demonstrates how to display a list of recent reports. Mock data is passed via `hookOptions` for demonstration purposes.
+```jsx
+const mockReports = [
+  {
+    id: 'report-1',
+    name: 'Report 1',
+    data: {
+      description: 'Description for Report 1',
+    },
+  },
+  {
+    id: 'report-2',
+    name: 'Report 2',
+    data: {
+      description: 'Description for Report 2',
+    },
+  },
+];
+<ReportsDashboardPanel hookOptions={{ mockData: mockReports }} />
+```
+## Handling Empty State
+This example demonstrates the panel's behavior when no reports are available.
+```jsx
+<ReportsDashboardPanel hookOptions={{ mockData: [] }} />
+```
+## Limiting the Number of Displayed Reports
+The number of reports displayed in the panel can be limited using the `limit` prop.
+```jsx
+const mockReports = [
+  {
+    id: 'report-1',
+    name: 'Report 1',
+    data: {
+      description: 'Description for Report 1',
+    },
+  },
+  {
+    id: 'report-2',
+    name: 'Report 2',
+    data: {
+      description: 'Description for Report 2',
+    },
+  },
+  {
+    id: 'report-3',
+    name: 'Report 3',
+    data: {
+      description: 'Description for Report 3',
+    },
+  },
+];
+<ReportsDashboardPanel limit={2} hookOptions={{ mockData: mockReports }} />

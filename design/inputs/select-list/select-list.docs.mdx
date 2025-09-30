@@ -1,0 +1,50 @@
+---
+description: A visually appealing and user-friendly select list component.
+labels: ['select-list', 'form', 'ui']
+---
+
+## Basic Select List
+
+This example demonstrates a basic select list with a placeholder and a few options.
+
+```jsx
+<>
+  <SelectList
+    options={[
+      { value: 'option1', label: 'Option 1' },
+      { value: 'option2', label: 'Option 2' },
+      { value: 'option3', label: 'Option 3' },
+    ]}
+    placeholder="Select an option"
+  />
+</>
+```
+## Select List with Preselected Value
+This example shows how to preselect a value in the select list.
+```jsx
+<>
+  <SelectList
+    options={[
+      { value: 'option1', label: 'Option 1' },
+      { value: 'option2', label: 'Option 2' },
+      { value: 'option3', label: 'Option 3' },
+    ]}
+    value="option2"
+    placeholder="Select an option"
+  />
+</>
+```
+## Select List with onChange Handler
+This example demonstrates how to use the `onChange` handler to get the selected value.
+```jsx
+<>
+  <SelectList
+    options={[
+      { value: 'option1', label: 'Option 1' },
+      { value: 'option2', label: 'Option 2' },
+      { value: 'option3', label: 'Option 3' },
+    ]}
+    placeholder="Select an option"
+    onChange={(value) => alert(`Selected value: ${value}`)}
+  />
+</>

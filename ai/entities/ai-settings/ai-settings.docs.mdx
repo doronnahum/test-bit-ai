@@ -1,0 +1,54 @@
+---
+description: A data entity for AI settings, encapsulating properties like API keys, preferred AI model, and personalization options.
+labels: ['ai', 'settings', 'entity']
+---
+
+A component for managing AI settings, supporting serialization and de-serialization of AI settings objects.
+
+## Get started
+
+Install and use the component in your code:
+
+```ts
+import { AiSettings } from './ai-settings.js';
+const aiSettings = AiSettings.from({
+  apiKey: 'your-api-key',
+  model: 'gpt-4',
+  temperature: 0.7
+});
+```
+
+## Usage examples
+
+### Creating AI settings with a specific model
+This example shows how to create `AiSettings` with a specified AI model.
+```ts
+import { AiSettings } from './ai-settings.js';
+const aiSettings = AiSettings.from({
+  apiKey: 'test-api-key',
+  model: 'gpt-4',
+  temperature: 0.5,
+});
+console.log(aiSettings.toObject());
+// Output: { apiKey: 'test-api-key', model: 'gpt-4', temperature: 0.5 }
+```
+
+### Creating AI settings without specifying a model
+This example demonstrates creating `AiSettings` without providing a specific AI model.
+```ts
+import { AiSettings } from './ai-settings.js';
+const aiSettings = AiSettings.from({
+  apiKey: 'test-api-key',
+  temperature: 0.7,
+} as any);
+console.log(aiSettings.toObject());
+// Output: { apiKey: 'test-api-key', temperature: 0.7 }
+```
+
+### Mocking AI settings for testing
+Shows how to use `mockAiSettings` to generate mock data for testing or local development.
+```ts
+import { mockAiSettings } from './ai-settings.mock.js';
+const mockSettings = mockAiSettings({ apiKey: 'override-api-key' });
+console.log(mockSettings.toObject());
+// Output: { apiKey: 'override-api-key', model: 'gpt-4', temperature: 0.5 }

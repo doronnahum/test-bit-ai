@@ -1,0 +1,35 @@
+---
+description: A component that renders a document report icon.
+labels: ['icon', 'document', 'report']
+---
+
+## Basic Document Report Icon
+
+The basic document report icon displays a default representation of a document.
+
+```jsx
+<DocumentReport />
+```
+
+## Sized Document Report Icons
+This example shows how to create document report icons with different sizes. The `size` prop can be used to control the width and height of the icon.
+
+```jsx
+<div>
+  <DocumentReport size={16} />
+  <DocumentReport size={24} />
+  <DocumentReport size={48} />
+  <DocumentReport size="3rem" />
+</div>
+```
+
+## Colored Document Report Icons
+This example demonstrates how to change the fill color of the document report icon using the `fill` prop.
+
+```jsx
+<div>
+  <DocumentReport fill="var(--colors-primary)" />
+  <DocumentReport fill="var(--colors-status-positive)" />
+  <DocumentReport fill="var(--colors-status-negative)" />
+  <DocumentReport fill="var(--colors-status-info)" />
+</div>

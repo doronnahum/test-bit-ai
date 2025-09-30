@@ -1,0 +1,57 @@
+---
+description: An AI Provider that integrates with Google's Gemini models.
+labels: ['gemini', 'ai-provider', 'google']
+---
+
+## Basic Usage
+
+This example demonstrates how to use the `GeminiProvider` to send a simple text generation request.
+It initializes the provider with an API key and sends a prompt to the Gemini model.
+
+```typescript
+function generateText(apiKey: string, prompt: string) {
+  const provider = new GeminiProvider({ apiKey });
+  const response = await provider.request({ prompt });
+  return response.text;
+}
+```
+
+You can then use the `generateText` function with your API key and desired prompt.
+
+## Advanced Configuration
+
+This example showcases how to configure the `GeminiProvider` with advanced options such as setting the model, temperature, and maximum number of tokens.
+
+```typescript
+async function generateTextWithOptions(apiKey: string, prompt: string) {
+  const provider = new GeminiProvider({ apiKey });
+  const request = {
+    prompt: prompt,
+    options: {
+      model: 'gemini-pro',
+      temperature: 0.7,
+      maxTokens: 100,
+    },
+  };
+  const response = await provider.request(request);
+  return response.text;
+}
+```
+
+## Streaming Response
+
+This example shows how to use the `GeminiProvider` to receive a streaming response from the Gemini model.
+
+```typescript
+async function generateTextStreaming(apiKey: string, prompt: string, streamCallback: (chunk: string) => void) {
+  const provider = new GeminiProvider({ apiKey });
+  const request = {
+    prompt: prompt,
+    stream: streamCallback,
+  };
+  const response = await provider.request(request);
+  return response.text;
+}
+```
+
+In this example, `streamCallback` is a function that will be called with each chunk of the response.

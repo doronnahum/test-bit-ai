@@ -1,0 +1,43 @@
+---
+description: A tab component for navigating between content sections. Ensure it's accessible, responsive, and visually consistent with the theme. Accept an array of tab objects with label and content properties. Ensure right-to-left (RTL) layout support
+labels: ['tabs', 'ui', 'navigation']
+---
+
+## Component usage
+
+Use the component:
+
+```jsx
+<Tabs tabs={[
+  { label: 'Tab 1', content: <div>Content 1</div> },
+  { label: 'Tab 2', content: <div>Content 2</div> },
+  { label: 'Tab 3', content: <div>Content 3</div> },
+]} />
+```
+## Basic Tabs Example
+This example demonstrates the basic usage of the `Tabs` component with three tabs. Each tab has a label and corresponding content.
+```jsx
+<Tabs tabs={[
+  { label: 'תכנון ראשוני', content: <div><h4>צמצום חוסר ודאות והעצמת הבונה הפרטי.</h4><p>המטרה היא לשמש כלי עזר משמעותי לקבלת החלטות. לכל פריט במפרט משוייך טווח עלות בהתאם לרמת הגימור, כך שהאומדן משקף את הציפיות העיצוביות והתקציביות.</p></div> },
+  { label: 'אומדן עלויות', content: <div><h4>אומדן כולל ועדכני עם פירוט.</h4><p>בסוף התהליך מתקבל אומדן עלויות עם פירוט לפי קטגוריות וסעיפים (למשל, שלד, גמר), המאפשר הבנה מעמיקה של מבנה התקציב.</p></div> },
+  { label: 'מפרט עבודה', content: <div><h4>רשימה מפורטת של פריטי העבודה.</h4><p>רשימה מפורטת של פריטי העבודה עם כמויות, הניתנת לעריכה. המפרט מהווה בסיס לתקשורת עם קבלנים ובעלי מקצוע.</p></div> },
+]} />
+```
+## Tabs with Different Finish Levels
+This example showcases tabs representing different finish levels for a project, each with a description and an illustrative image.
+```jsx
+<Tabs tabs={[
+  { label: 'חסכוני', content: <div><p><strong>טווח עלות:</strong> 6,000–8,000 ₪/מ"ר. מתאים למי שמחפש פתרונות פונקציונליים בתקציב מוגבל.</p><img src="https://images.unsplash.com/photo-1602250698774-469b27275d89?ixid=M3w3MDc2NDF8MHwxfHNlYXJjaHxfMXxhYnN0cmFjdCUyMGRhdGElMjBvcmdhbml6YXRpb24lMjBibHVlfGVufDF8MHx8Ymx1ZXwxNzU5MTY1OTQzfDA&ixlib=rb-4.1.0" alt="Blue joints abstract" style={{ width: '100%', height: '250px', objectFit: 'cover', borderRadius: 'var(--borders-radius-medium)', marginTop: 'var(--spacing-default)' }} /></div> },
+  { label: 'סטנדרט', content: <div><p><strong>טווח עלות:</strong> 8,000–11,000 ₪/מ"ר. האיזון המושלם בין איכות למחיר, הבחירה הפופולרית ביותר.</p><img src="https://images.unsplash.com/photo-1599104040457-fe0e8c9ae77e?ixid=M3w3MDc2NDF8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGRhdGElMjBvcmdhbml6YXRpb24lMjBibHVlfGVufDF8MHx8Ymx1ZXwxNzU5MTY1OTQzfDA&ixlib=rb-4.1.0" alt="Blue and white glass windows" style={{ width: '100%', height: '250px', objectFit: 'cover', borderRadius: 'var(--borders-radius-medium)', marginTop: 'var(--spacing-default)' }} /></div> },
+  { label: 'איכותי', content: <div><p><strong>טווח עלות:</strong> 11,000–15,000 ₪/מ"ר. למי שאינו מתפשר על חומרים ורמת ביצוע גבוהה.</p><img src="https://images.unsplash.com/photo-1658967136188-415466c22b9c?ixid=M3w3MDc2NDF8MHwxfHNlYXJjaHwzfHxhYnN0cmFjdCUyMGRhdGElMjBvcmdhbml6YXRpb24lMjBibHVlfGVufDF8MHx8Ymx1ZXwxNzU5MTY1OTQzfDA&ixlib=rb-4.1.0" alt="Background pattern" style={{ width: '100%', height: '250px', objectFit: 'cover', borderRadius: 'var(--borders-radius-medium)', marginTop: 'var(--spacing-default)' }} /></div> },
+  { label: 'פרימיום', content: <div><p><strong>טווח עלות:</strong> 15,000 ₪/מ"ר ומעלה. היוקרה והאיכות הגבוהות ביותר, ללא פשרות.</p><img src="https://images.unsplash.com/photo-1705693346612-a215b733c3d3?ixid=M3w3MDc2NDF8MHwxfHNlYXJjaHw0fHxhYnN0cmFjdCUyMGRhdGElMjBvcmdhbml6YXRpb24lMjBibHVlfGVufDF8MHx8Ymx1ZXwxNzU5MTY1OTQzfDA&ixlib=rb-4.1.0" alt="A group of squares that are on a wall" style={{ width: '100%', height: '250px', objectFit: 'cover', borderRadius: 'var(--borders-radius-medium)', marginTop: 'var(--spacing-default)' }} /></div> },
+]} />
+```
+## Tabs with Pre-selected Tab
+This example demonstrates how to set a default active tab using the `defaultActiveTab` prop. In this case, the second tab (index 1) is active by default.
+```jsx
+<Tabs tabs={[
+  { label: 'Tab 1', content: <div>Content 1</div> },
+  { label: 'Tab 2', content: <div>Content 2</div> },
+  { label: 'Tab 3', content: <div>Content 3</div> },
+]} defaultActiveTab={1} />

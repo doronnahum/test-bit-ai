@@ -1,0 +1,1 @@
+[{"name":"","description":"The main composition for the Signup page.\nIt renders the component within the theme and a mock provider\nto supply necessary contexts like routing and authentication.","args":[],"returns":{},"access":"public","examples":[],"render":"","properties":[],"static":false,"filePath":"signup.composition.tsx"}]

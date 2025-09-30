@@ -1,0 +1,49 @@
+---
+description: A button component to add a specification item to an estimate.
+labels: ['button', 'estimate', 'action']
+---
+
+## Basic Usage
+
+The `AddToEstimateAction` component adds a specification item to an estimate when clicked. It requires an `estimate` object, `specificationItemId`, and `finishLevel`.
+
+```jsx
+<AddToEstimateAction
+  estimate={mockEstimate}
+  specificationItemId="spec-item-123"
+  finishLevel="standard"
+  quantity={2}
+/>
+```
+## Add to Estimate with Callbacks
+This example demonstrates how to use the `onSuccess` and `onError` callbacks to handle the result of adding an item to the estimate.
+```jsx
+<AddToEstimateAction
+  estimate={mockEstimate}
+  specificationItemId="spec-item-456"
+  finishLevel="premium"
+  quantity={1}
+  label="Add Premium Item"
+  onSuccess={() => alert('Item added successfully!')}
+  onError={(error) => alert(`An error occurred: ${error.message}`)}
+/>
+```
+## Add to Estimate for Different Finish Levels
+This example shows how to use the `AddToEstimateAction` component to add the same specification item to the estimate with different finish levels.
+```jsx
+<div>
+  <AddToEstimateAction
+    estimate={mockEstimate}
+    specificationItemId="exterior-walls-spec"
+    finishLevel="economical"
+    label="Add (Economical)"
+    onSuccess={() => alert('Added Economical Walls')}
+  />
+  <AddToEstimateAction
+    estimate={mockEstimate}
+    specificationItemId="exterior-walls-spec"
+    finishLevel="standard"
+    label="Add (Standard)"
+    onSuccess={() => alert('Added Standard Walls')}
+  />
+</div>

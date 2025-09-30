@@ -1,0 +1,83 @@
+---
+description: A suite of React hooks for fetching, listing, creating, updating, and deleting estimates, leveraging the Aspect GraphQL API and the Estimate data entity.
+labels: ['hook', 'react', 'estimates', 'graphql']
+---
+
+These hooks provide a streamlined approach to managing estimate data within your application.
+
+## Usage
+
+### Fetching a Single Estimate
+
+Use the `useGetEstimate` hook to fetch a specific estimate by its ID.
+
+```tsx
+const EstimateComponent = ({ estimateId }) => {
+  const { estimate, loading, error } = useGetEstimate(estimateId);
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error.message}</p>;
+  return (
+    <div>
+      <h3>{estimate?.name}</h3>
+      <p>{estimate?.description}</p>
+    </div>
+  );
+};
+```
+
+This example demonstrates how to fetch an estimate and display its name and description.
+
+
+### Listing Estimates
+
+The `useListEstimates` hook allows you to fetch a list of estimates, with options for pagination and filtering.
+
+```tsx
+const EstimatesList = () => {
+  const { estimates, loading, error } = useListEstimates();
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error.message}</p>;
+  return (
+    <ul>
+      {estimates?.map((estimate) => (
+        <li key={estimate.id}>{estimate.name}</li>
+      ))}
+    </ul>
+  );
+};
+```
+
+This code snippet shows how to display a list of estimate names.
+
+
+### Saving an Estimate
+
+Utilize the `useSaveEstimate` hook to create new estimates or update existing ones.
+
+```tsx
+const EstimateForm = () => {
+  const [saveEstimate, { loading, error }] = useSaveEstimate();
+  const handleSave = async () => {
+    try {
+      await saveEstimate({
+        id: 'existing-estimate-id', // Optional: omit for creating a new estimate
+        name: 'Updated Estimate Name',
+        description: 'Updated estimate description.',
+        items: [],
+      });
+    } catch (e) {
+      console.error('Failed to save estimate', e);
+    }
+  };
+  return (
+    <div>
+      <button onClick={handleSave} disabled={loading}>
+        {loading ? 'Saving...' : 'Save Estimate'}
+      </button>
+      {error && <p>Error: {error.message}</p>}
+    </div>
+  );
+};
+```
+
+This example illustrates how to save an estimate using a form. When the component renders, it provides a button that when pressed will execute the saveEstimate function.

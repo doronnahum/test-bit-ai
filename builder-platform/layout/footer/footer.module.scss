@@ -1,0 +1,142 @@
+.footer {
+  background-color: var(--colors-surface-primary);
+  color: var(--colors-text-secondary);
+  padding: var(--spacing-x4) var(--layout-gutter);
+  border-top: var(--borders-default-width) var(--borders-default-style) var(--borders-default-color);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-x4);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.mainContent {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-x4);
+}
+
+.brandInfo {
+  flex-shrink: 0;
+  max-width: 250px;
+}
+
+.linksContainer {
+  display: flex;
+  flex-grow: 1;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--spacing-x4);
+}
+
+.linkGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-large);
+  min-width: 150px;
+}
+
+.groupTitle {
+  font-family: var(--typography-font-family);
+  font-size: var(--typography-sizes-body-large);
+  font-weight: var(--typography-font-weight-bold);
+  color: var(--colors-text-default);
+  margin: 0 0 var(--spacing-small) 0;
+}
+
+.linkList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-default);
+}
+
+.linkItem {
+  color: var(--colors-text-secondary);
+  font-weight: var(--typography-font-weight-regular);
+  padding-bottom: 0;
+  position: relative;
+
+  &::after {
+    display: none;
+  }
+
+  &:hover {
+    color: var(--colors-text-default);
+  }
+}
+
+.bottomBar {
+  padding-top: var(--spacing-large);
+  border-top: var(--borders-default-width) var(--borders-default-style) var(--borders-default-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-large);
+}
+
+.copyright {
+  font-size: var(--typography-sizes-body-small);
+  color: var(--colors-text-secondary);
+}
+
+.socialLinks {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-large);
+}
+
+.socialLink {
+  color: var(--colors-text-secondary);
+  transition: color var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-in-out);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 0;
+
+  svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+  }
+  
+  &::after {
+    display: none;
+  }
+
+  &:hover {
+    color: var(--colors-primary);
+  }
+}
+
+@media (max-width: 1024px) {
+  .mainContent {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .linksContainer {
+    justify-content: flex-start;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer {
+    padding: var(--spacing-large) var(--layout-gutter);
+  }
+
+  .linksContainer {
+    flex-direction: column;
+  }
+  
+  .bottomBar {
+    flex-direction: column-reverse;
+    align-items: center;
+    text-align: center;
+  }
+}

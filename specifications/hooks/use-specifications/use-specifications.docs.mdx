@@ -1,0 +1,71 @@
+---
+description: A suite of React hooks for managing specification items, including fetching, listing, creating, updating, and deleting items.
+labels: ['hook', 'specification', 'data fetching']
+---
+
+These hooks provide a convenient way to interact with specification data within your React components.
+
+## Usage
+
+### Listing Specification Items
+
+Use the `useListSpecificationItems` hook to fetch a list of specification items. This hook supports pagination and filtering.
+
+```tsx
+const SpecificationList = () => {
+  const { specificationItems, loading, error } = useListSpecificationItems();
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error.message}</p>;
+  return (
+    <ul>
+      {specificationItems?.map((item) => (
+        <li key={item.id}>{item.name}</li>
+      ))}
+    </ul>
+  );
+};
+```
+This example demonstrates how to fetch and display a list of specification items. The hook automatically handles loading and error states.
+### Creating a Specification Item
+Use the `useCreateSpecificationItem` hook to create new specification items.
+```tsx
+const CreateSpecificationItemForm = () => {
+  const [createSpecificationItem, { loading, error }] = useCreateSpecificationItem();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    await createSpecificationItem({
+      name: 'New Item',
+      description: 'A new specification item',
+      quantity: 1,
+    });
+  };
+  return (
+    <form onSubmit={handleSubmit}>
+      <button type="submit" disabled={loading}>
+        {loading ? 'Creating...' : 'Create Item'}
+      </button>
+      {error && <p>Error: {error.message}</p>}
+    </form>
+  );
+};
+```
+This example shows how to use the `useCreateSpecificationItem` hook to create a form that adds new specification items.
+### Deleting a Specification Item
+Use the `useDeleteSpecificationItem` hook to delete specification items.
+```tsx
+const DeleteSpecificationItemButton = ({ id }) => {
+  const [deleteSpecificationItem, { loading, error }] = useDeleteSpecificationItem();
+  const handleDelete = async () => {
+    await deleteSpecificationItem(id);
+  };
+  return (
+    <>
+      <button onClick={handleDelete} disabled={loading}>
+        {loading ? 'Deleting...' : 'Delete Item'}
+      </button>
+      {error && <p>Error: {error.message}</p>}
+    </>
+  );
+};
+```
+This example demonstrates how to implement a delete button for a specification item using the `useDeleteSpecificationItem` hook.

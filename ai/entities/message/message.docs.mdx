@@ -1,0 +1,55 @@
+---
+description: A message data entity for chatbot conversations.
+labels: ['message', 'entity']
+---
+
+A component for a message entity in a chatbot conversation. It supports serialization and de-serialization of message objects.
+
+## Get started
+
+Install and use the component:
+
+```bash
+// TODO: add cli command here when the component is released
+```
+
+```ts
+const message = Message.from({
+  text: 'Hello!',
+  role: 'user'
+});
+console.log(message.toObject());
+```
+
+## Usage examples
+### Creating a message
+This example demonstrates how to create a new message using the `Message.from` method.
+
+```ts
+const message = Message.from({
+  text: 'Hello, how can I help you?',
+  role: 'assistant'
+});
+console.log(message.toObject());
+```
+
+### Serializing a message to a plain object
+This example shows how to serialize a `Message` instance to a plain JavaScript object using the `toObject` method. This is useful for storing or transmitting messages.
+
+```ts
+const message = Message.from({
+  text: 'What is the price?',
+  role: 'user'
+});
+const messageObject = message.toObject();
+console.log(messageObject);
+```
+
+### Mocking messages for testing
+This example shows how to use `mockMessage` to create mock messages for use in testing, and `mockMessages` to create an array of mock messages.
+
+```ts
+const singleMockMessage = mockMessage();
+console.log(singleMockMessage);
+const mockMessageArray = mockMessages();
+console.log(mockMessageArray);

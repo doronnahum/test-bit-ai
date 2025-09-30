@@ -1,0 +1,31 @@
+---
+description: A modern and visually appealing "Not Found" page.
+labels: ['not-found', 'page', 'error']
+---
+
+The `NotFoundPage` component is designed to provide a user-friendly experience when a page is not found. It includes a customizable title, message, image, and a link back to the homepage.
+
+## Basic Usage
+This example demonstrates the basic usage of the `NotFoundPage` component with default values.
+
+```jsx
+<NotFoundPage />
+```
+## Customized Text
+This example shows how to customize the title, message, and home link text of the `NotFoundPage` component.
+```jsx
+<NotFoundPage
+  title="אופס! נראה שהלכת לאיבוד"
+  message="העמוד שחיפשת לא קיים או שהועבר למקום אחר. אולי כדאי לחזור לדף הבית ולנסות שוב."
+  homeLinkText="קח אותי לדף הבית"
+/>
+```
+## Custom Image and Link
+This example demonstrates how to use a custom image and link for the `NotFoundPage` component. It's useful for guiding users back to a specific part of the application.
+```jsx
+<NotFoundPage
+  imageUrl="https://images.unsplash.com/photo-1524230507666-384416b32e8e?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb&w=600"
+  homeLinkHref="/dashboard"
+  message="הדף הזה לא נמצא, אבל תמיד אפשר לחזור לאזור האישי ולהמשיך משם."
+  homeLinkText="חזרה לאזור האישי"
+/>

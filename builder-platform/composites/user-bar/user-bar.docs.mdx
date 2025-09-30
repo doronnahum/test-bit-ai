@@ -1,0 +1,48 @@
+---
+description: A user bar component for application headers, displaying authentication status and actions.
+labels: ['user-bar', 'authentication', 'header', 'ui', 'navigation']
+---
+
+The `UserBar` component provides a user interface element commonly used in application headers to display the user's authentication status and provide relevant actions. It adapts its appearance based on whether the user is logged in or not.
+
+## Usage
+
+### Logged-Out State
+
+When a user is not logged in, the `UserBar` displays "Login" and "Get started" buttons, linking to the login and signup pages, respectively.
+
+```jsx
+<UserBar />
+```
+This is the default state when no user is authenticated.
+### Logged-In State
+When a user is logged in, the `UserBar` displays the user's avatar and a dropdown menu. The dropdown menu contains links to user-related actions, such as "My Projects," "Account Settings," and a "Logout" button.
+```jsx
+const menuItems = [
+  { label: 'My Projects', href: '/projects' },
+  { label: 'Account Settings', href: '/settings' },
+];
+const mockUser = {
+  username: 'John Doe',
+  email: 'john.doe@example.com',
+  imageUrl: 'https://example.com/avatar.jpg',
+};
+<UserBar mockUser={mockUser} menuItems={menuItems} />
+```
+In this state, the component utilizes the `Avatar` component to display the user's profile picture and provides a dropdown menu for navigation.
+### Admin User with Role-Based Menu Items
+The `UserBar` can also filter menu items based on user roles. In the example below, the "Admin Dashboard" menu item is only visible to users with the "admin" role.
+```jsx
+const menuItems = [
+  { label: 'My Projects', href: '/projects' },
+  { label: 'Admin Dashboard', href: '/admin', allowedRoles: ['admin'] },
+];
+const mockUser = {
+  username: 'Jane Doe',
+  email: 'jane.doe@example.com',
+  imageUrl: 'https://example.com/jane-avatar.jpg',
+  roles: ['admin'],
+};
+<UserBar mockUser={mockUser} menuItems={menuItems} />
+```
+This demonstrates how to conditionally render menu items based on user roles, providing a more tailored experience for different user types.

@@ -1,0 +1,139 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  white-space: nowrap;
+  font-family: var(--typography-font-family);
+  font-weight: var(--typography-font-weight-medium);
+  border-radius: var(--borders-radius-large);
+  border: var(--borders-default-width) solid transparent;
+  gap: var(--spacing-small);
+  transition:
+    background-color var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-in-out),
+    color var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-in-out),
+    border-color var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-in-out);
+}
+
+/* --- SIZES --- */
+.small {
+  height: 20px;
+  padding: 2px 8px;
+  font-size: var(--typography-sizes-caption-medium);
+}
+
+.medium {
+  height: 28px;
+  padding: 4px 12px;
+  font-size: var(--typography-sizes-body-small);
+}
+
+.large {
+  height: 36px;
+  padding: 6px 16px;
+  font-size: var(--typography-sizes-body-default);
+}
+
+/* --- CONTENT --- */
+.icon {
+  display: flex;
+  align-items: center;
+
+  svg {
+    // Scales the icon relative to the font size of the badge
+    width: 1.2em;
+    height: 1.2em;
+  }
+}
+
+.label {
+  line-height: 1;
+}
+
+/* --- COLOR SCHEMES --- */
+/* Each color class defines local CSS variables that are then used by the variant classes. */
+.primary {
+  --badge-color-main: var(--colors-primary);
+  --badge-color-subtle-bg: rgba(0, 122, 255, 0.1);
+  --badge-color-text-on-main: var(--colors-text-inverse);
+}
+
+.secondary {
+  --badge-color-main: var(--colors-secondary);
+  --badge-color-subtle-bg: rgba(108, 117, 125, 0.1);
+  --badge-color-text-on-main: var(--colors-text-inverse);
+}
+
+.positive {
+  --badge-color-main: var(--colors-status-positive);
+  --badge-color-subtle-bg: var(--colors-status-positive-subtle);
+  --badge-color-text-on-main: var(--colors-text-inverse);
+}
+
+.negative {
+  --badge-color-main: var(--colors-status-negative);
+  --badge-color-subtle-bg: var(--colors-status-negative-subtle);
+  --badge-color-text-on-main: var(--colors-text-inverse);
+}
+
+.warning {
+  --badge-color-main: var(--colors-status-warning);
+  --badge-color-subtle-bg: var(--colors-status-warning-subtle);
+  --badge-color-text-on-main: var(--colors-text-default);
+}
+
+.info {
+  --badge-color-main: var(--colors-status-info);
+  --badge-color-subtle-bg: var(--colors-status-info-subtle);
+  --badge-color-text-on-main: var(--colors-text-inverse);
+}
+
+.economical {
+  --badge-color-main: var(--colors-finish-level-economical);
+  --badge-color-subtle-bg: rgba(76, 175, 80, 0.1);
+  --badge-color-text-on-main: var(--colors-text-default);
+}
+
+.standard {
+  --badge-color-main: var(--colors-finish-level-standard);
+  --badge-color-subtle-bg: rgba(33, 150, 243, 0.1);
+  --badge-color-text-on-main: var(--colors-text-inverse);
+}
+
+.quality {
+  --badge-color-main: var(--colors-finish-level-quality);
+  --badge-color-subtle-bg: rgba(255, 152, 0, 0.1);
+  --badge-color-text-on-main: var(--colors-text-default);
+}
+
+.premium {
+  --badge-color-main: var(--colors-finish-level-premium);
+  --badge-color-subtle-bg: rgba(156, 39, 176, 0.1);
+  --badge-color-text-on-main: var(--colors-text-inverse);
+}
+
+/* --- VARIANTS --- */
+.default {
+  background-color: var(--badge-color-main);
+  color: var(--badge-color-text-on-main);
+}
+
+.subtle {
+  background-color: var(--badge-color-subtle-bg);
+  color: var(--badge-color-main);
+}
+
+.outline {
+  background-color: transparent;
+  border-color: var(--badge-color-main);
+  color: var(--badge-color-main);
+}
+
+.ghost {
+  background-color: transparent;
+  color: var(--badge-color-main);
+
+  &:hover {
+    background-color: var(--badge-color-subtle-bg);
+  }
+}

@@ -1,0 +1,36 @@
+---
+description: An icon representing an AI assistant, featuring a stylized sparkle design.
+labels: ['icon', 'ai', 'assistant']
+---
+
+## Basic AI Assistant Icon
+
+A simple example of the `AiAssistantIcon` component. It renders the default AI assistant icon with no additional properties.
+
+```jsx
+<AiAssistantIcon />
+```
+## Sized AI Assistant Icons
+This example shows how to use the `size` prop to change the size of the icon. The size can be specified in pixels or rem units.
+```jsx
+<AiAssistantIcon size={16} />
+<AiAssistantIcon size={32} />
+<AiAssistantIcon size={48} />
+<AiAssistantIcon size="4rem" />
+```
+## Colored AI Assistant Icons
+This example demonstrates how to use the `fill` prop to change the color of the icon. You can use any valid CSS color value.
+```jsx
+<AiAssistantIcon fill="var(--colors-primary)" />
+<AiAssistantIcon fill="var(--colors-status-info)" />
+<AiAssistantIcon fill="var(--colors-status-positive)" />
+<AiAssistantIcon fill="var(--colors-finish-level-premium)" />
+```
+## Clickable AI Assistant Icon
+This example shows how to make the icon clickable by adding an `onClick` handler. The `style` prop is used to change the cursor to a pointer.
+```jsx
+<AiAssistantIcon
+  size={32}
+  onClick={() => alert('AI Assistant Activated!')}
+  style={{ cursor: 'var(--interactions-cursor-pointer)' }}
+/>

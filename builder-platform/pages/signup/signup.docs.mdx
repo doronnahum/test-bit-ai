@@ -1,0 +1,23 @@
+---
+description: A signup page component for the Builder platform.
+labels: ['signup', 'form', 'authentication']
+---
+
+The `Signup` component provides a user interface for creating new accounts on the Builder platform. It includes fields for name, email, and password, with validation and error handling.
+
+## Basic Usage
+
+This example demonstrates the basic rendering of the `Signup` component. It showcases the form with input fields for name, email, and password, along with a submit button.
+
+```jsx
+<Signup />
+```
+## Redirecting Authenticated Users
+The component automatically redirects authenticated users to the homepage. This behavior ensures that users who are already logged in do not see the signup page.
+```jsx
+<Signup />
+```
+## Handling Form Submission
+Upon submission, the `Signup` component validates the input fields and calls the `signup` function from the `useAuth` hook. It displays an error message if any of the fields are empty.
+```jsx
+<Signup />

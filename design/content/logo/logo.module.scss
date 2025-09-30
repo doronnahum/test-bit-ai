@@ -1,0 +1,85 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-default, 16px);
+  text-decoration: none;
+  transition: opacity var(--interactions-transitions-duration-fast)
+    var(--interactions-transitions-easing-ease-in-out);
+  position: relative;
+  padding: var(--spacing-small);
+  border-radius: var(--borders-radius-medium);
+
+  &:hover {
+    // disable the default link hover effect from the reused component
+    color: inherit;
+    background-color: var(--colors-surface-secondary);
+
+    &::after {
+      transform: scaleX(0);
+    }
+  }
+
+  // Override link styles to avoid underline
+  &::after {
+    display: none;
+  }
+}
+
+.logoContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logoImage {
+  object-fit: contain;
+  display: block;
+}
+
+.textContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: var(--typography-line-height-base);
+  text-align: left;
+  overflow: hidden;
+}
+
+.name {
+  font-family: var(--typography-font-family);
+  font-size: var(--typography-sizes-heading-h5);
+  font-weight: var(--typography-font-weight-bold);
+  color: var(--colors-text-default);
+  white-space: nowrap;
+  transition: color var(--interactions-transitions-duration-fast);
+}
+
+.slogan {
+  font-family: var(--typography-font-family);
+  font-size: var(--typography-sizes-body-small);
+  font-weight: var(--typography-font-weight-regular);
+  color: var(--colors-text-secondary);
+  white-space: nowrap;
+  margin-top: -2px;
+  transition: color var(--interactions-transitions-duration-fast);
+}
+
+.minimal {
+  gap: 0;
+  padding: var(--spacing-small);
+}
+
+@media (max-width: 480px) {
+  .logo:not(.minimal) {
+    gap: var(--spacing-small);
+
+    .name {
+      font-size: var(--typography-sizes-heading-h6);
+    }
+
+    .slogan {
+      display: none;
+    }
+  }
+}

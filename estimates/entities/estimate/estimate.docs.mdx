@@ -1,0 +1,72 @@
+---
+description: A data entity for an estimate. Includes properties such as estimate name, description, creation date, last modified date, total cost, specification items array, and history of changes.
+labels: ['estimate', 'entity']
+---
+
+
+## Get started
+
+Install and use the component in your code:
+
+```ts
+import { Estimate } from '@org/scope.estimate';
+import { v4 as uuidv4 } from 'uuid';
+const now = new Date();
+const estimate = Estimate.from({
+  id: uuidv4(),
+  name: 'My Estimate',
+  description: 'A sample estimate',
+  items: [],
+  totalCost: 1000,
+  createdAt: now.toISOString(),
+  updatedAt: now.toISOString()
+});
+console.log(estimate.toObject());
+```
+
+## Creating an Estimate
+Here's how to create a new estimate using the `Estimate.from()` method:
+```ts
+import { Estimate } from '@org/scope.estimate';
+import { v4 as uuidv4 } from 'uuid';
+const now = new Date();
+const estimateData = {
+    id: uuidv4(),
+    name: 'Kitchen Renovation',
+    description: 'Estimate for a complete kitchen renovation',
+    items: [],
+    totalCost: 15000,
+    createdAt: now.toISOString(),
+    updatedAt: now.toISOString()
+};
+const estimate = Estimate.from(estimateData);
+console.log(estimate.name);
+```
+
+## Modifying an Estimate
+Estimates are immutable. To modify an estimate, you should create a new estimate with the updated values:
+```ts
+import { Estimate } from '@org/scope.estimate';
+import { v4 as uuidv4 } from 'uuid';
+const now = new Date();
+const initialEstimateData = {
+    id: uuidv4(),
+    name: 'Bathroom Upgrade',
+    description: 'Initial estimate for a small bathroom upgrade',
+    items: [],
+    totalCost: 5000,
+    createdAt: now.toISOString(),
+    updatedAt: now.toISOString()
+};
+const initialEstimate = Estimate.from(initialEstimateData);
+const updatedEstimateData = {
+    ...initialEstimate.toObject(),
+    name: 'Master Bathroom Renovation',
+    description: 'Comprehensive renovation of the master bathroom',
+    totalCost: 12000,
+    updatedAt: now.toISOString()
+};
+const updatedEstimate = Estimate.from(updatedEstimateData);
+console.log(updatedEstimate.name);
+console.log(updatedEstimate.description);
+console.log(updatedEstimate.totalCost);

@@ -1,0 +1,52 @@
+---
+description: A dashboard panel component to display a summary of the AI assistant and provide a quick link to the AI consultant page.
+labels: ['ai', 'panel', 'dashboard']
+---
+
+## Basic Usage
+
+This example shows the basic implementation of the `AiAssistantPanel` component.
+
+```
+<AiAssistantPanel />
+```
+## AI Assistant Panel in Dashboard
+This example demonstrates how to integrate the `AiAssistantPanel` into a dashboard layout alongside other panels.
+```
+<div
+  style={{
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+    gap: '32px',
+    padding: '32px',
+    direction: 'rtl',
+    backgroundColor: 'var(--colors-surface-background)',
+  }}
+>
+  <PanelCard
+    icon={<CalculatorIcon />}
+    title="מסלול מהיר: אומדן ראשוני"
+    description="ענו על 3-5 שאלות בסיסיות וקבלו אומדן עלויות מהיר, המבוסס על מפרט סטנדרטי ומקובל בשוק."
+    action={
+      <Button appearance="secondary" style={{ width: '100%' }}>
+        התחילו עכשיו
+      </Button>
+    }
+  />
+  <AiAssistantPanel />
+  <PanelCard
+    icon={<DocumentIcon />}
+    title="מסלול מפורט: מפרט מושכל"
+    description="בנו את המפרט המלא שלכם דרך שיחה מודרכת, עם הבנת ההשפעות התקציביות של כל בחירה."
+    action={
+      <Button appearance="secondary" style={{ width: '100%' }}>
+        בנו מפרט מפורט
+      </Button>
+    }
+  />
+</div>
+```
+## Custom Styling
+You can apply custom styles or class names to the `AiAssistantPanel` to match your application's design.
+```
+<AiAssistantPanel className="my-custom-class" style={{ backgroundColor: 'var(--colors-primary-lighter)' }} />

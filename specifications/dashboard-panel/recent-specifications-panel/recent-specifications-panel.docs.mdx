@@ -1,0 +1,86 @@
+---
+description: A dashboard panel component to display recent specifications.
+labels: ['panel', 'dashboard', 'specifications']
+---
+
+## Basic Usage
+
+This example demonstrates the basic usage of the `RecentSpecificationsPanel` component with mock data. It displays a list of recent specifications with links to each specification's detail page.
+
+```jsx
+<div style={{ padding: '32px', maxWidth: '500px', backgroundColor: 'var(--colors-surface-background)' }}>
+  <RecentSpecificationsPanel
+    mockData={[
+      {
+        id: 'spec-001',
+        name: 'מפרט וילה בכפר שמריהו',
+        description: 'מפרט מלא לבניית וילה יוקרתית.',
+        quantity: 1,
+        createdAt: '2023-10-20T10:00:00Z',
+        updatedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(), // 1 day ago
+      },
+      {
+        id: 'spec-002',
+        name: 'שיפוץ דירת פנטהאוז בתל אביב',
+        description: 'שיפוץ מקיף כולל מטבח ושני חדרי רחצה.',
+        quantity: 1,
+        createdAt: '2023-09-15T09:00:00Z',
+        updatedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(), // 3 days ago
+      },
+    ]}
+  />
+</div>
+```
+## Empty State
+This example shows how the `RecentSpecificationsPanel` component handles the case where there are no recent specifications available. It displays a message indicating that no specifications have been found.
+```jsx
+<div style={{ padding: '32px', maxWidth: '500px', backgroundColor: 'var(--colors-surface-background)' }}>
+  <RecentSpecificationsPanel
+    mockData={[]}
+    title="מפרטים אחרונים"
+  />
+</div>
+```
+## Customized Panel with Limited Items
+This example demonstrates how to customize the `RecentSpecificationsPanel` component by setting a title and limiting the number of displayed items.
+```jsx
+<div style={{ padding: '32px', maxWidth: '500px', backgroundColor: 'var(--colors-surface-background)' }}>
+  <RecentSpecificationsPanel
+    title="3 המפרטים האחרונים"
+    limit={3}
+    mockData={[
+      {
+        id: 'spec-001',
+        name: 'מפרט וילה בכפר שמריהו',
+        description: 'מפרט מלא לבניית וילה יוקרתית.',
+        quantity: 1,
+        createdAt: '2023-10-20T10:00:00Z',
+        updatedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(), // 1 day ago
+      },
+      {
+        id: 'spec-002',
+        name: 'שיפוץ דירת פנטהאוז בתל אביב',
+        description: 'שיפוץ מקיף כולל מטבח ושני חדרי רחצה.',
+        quantity: 1,
+        createdAt: '2023-09-15T09:00:00Z',
+        updatedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(), // 3 days ago
+      },
+      {
+        id: 'spec-003',
+        name: 'תוספת קומה לבית פרטי ברעננה',
+        description: 'אומדן ראשוני לתוספת בנייה.',
+        quantity: 1,
+        createdAt: '2023-11-01T12:00:00Z',
+        updatedAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(), // 1 week ago
+      },
+      {
+        id: 'spec-004',
+        name: 'משרד הייטק - חלל עבודה פתוח',
+        description: 'תכנון ועלויות עבור משרד בשטח 300 מ"ר.',
+        quantity: 1,
+        createdAt: '2023-08-10T14:00:00Z',
+        updatedAt: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString(), // 2 weeks ago
+      },
+    ]}
+  />
+</div>

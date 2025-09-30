@@ -1,0 +1,1 @@
+[{"name":"","description":"Creates mock estimates for development and testing purposes.","args":[],"returns":{"description":"An array of mock Estimate instances.","type":null},"access":"public","examples":[],"render":"","properties":[],"static":false,"filePath":"estimate.mock.ts"}]
